@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="How Charmine Yang's portfolio website was rebuilt as a React single-page app with React Router v6, and which Week 13 Session 2 topics each change uses.">
+	<title>Portfolio Website Changes | Week 13 Session 2</title>
+	<link rel="stylesheet" href="../../style.css">
+	<style>
+		.code-block { margin: 12px 0 4px; padding: 16px 18px; overflow-x: auto; border-radius: 8px; color: #e5e7eb; background: #1f2433; font: .8rem/1.55 ui-monospace, Consolas, monospace; }
+		.code-block .new { color: #7ee2a8; }
+		.code-block .c { color: #94a3b8; }
+		.resource-panel code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+		.table-wrap { margin: 14px 0 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+		.table-wrap table { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--panel); }
+		.table-wrap th, .table-wrap td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+		.table-wrap th { color: var(--accent-dark); background: #fff6fa; font: 700 .76rem "Trebuchet MS", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+		.table-wrap tr:last-child td { border-bottom: 0; }
+		.topic-link { margin: 10px 0 0; font-weight: 700; }
+		.on-page { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; }
+		.panel-gap { margin-top: 28px; }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header class="site-header">
+		<div class="header-inner">
+			<p class="eyebrow">Week 13 · Session 2</p>
+			<h1>Portfolio Website<br>Changes</h1>
+			<p class="intro">The one-page portfolio was rebuilt as a React single-page app with React Router v6. This page records what changed and which Week 13 Session 2 topics each change uses.</p>
+			<nav class="page-nav" aria-label="Course navigation">
+				<a href="../../index.html">Course home</a>
+				<a href="../../week2/index.html">Week 2 · HTML</a>
+				<a href="../../week3/index.html">Week 3 · CSS</a>
+				<a href="../../week5/index.html">Week 5 · DOM &amp; JS</a>
+				<a href="../../week7/index.html">Week 7 · Fetch API</a>
+				<a href="../../week8/index.html">Week 8 · Forms</a>
+				<a href="../../week9/index.html">Week 9 · Accessibility</a>
+				<a href="../../week10/index.html">Week 10 · Git &amp; Pages</a>
+				<a href="../../week11/index.html">Week 11 · React</a>
+				<a href="../../week12/index.html">Week 12 · React State</a>
+				<a href="../index.html">Week 13 · React Forms</a>
+			</nav>
+		</div>
+	</header>
+	<main id="main-content" tabindex="-1">
+
+		<!-- ============================ Part 1: changes made ============================ -->
+		<section class="resource-panel project-panel" aria-labelledby="changes-title">
+			<h2 id="changes-title">Changes made</h2>
+			<p>Before, the whole portfolio was one long page: the navigation bar scrolled to sections, and project details opened in a pop-up. Now each section is its own page with its own URL. Clicking the navigation swaps the page without reloading, the address bar changes so pages can be bookmarked and shared, and every project and event has its own detail page. The original <code>index.html</code> is unchanged; the new version is <code>spa.html</code>.</p>
+			<ul class="link-list on-page">
+				<li><a href="https://charmine24.github.io/charmine-portfolio-website/spa.html" target="_blank" rel="noopener">Open the React Router version</a></li>
+				<li><a href="https://charmine24.github.io/charmine-portfolio-website/" target="_blank" rel="noopener">Open the original one-page site</a></li>
+			</ul>
+			<div class="resource-list panel-gap">
+				<article class="resource-panel">
+					<h3>One page → 5 routes</h3>
+					<p>Home, About, Projects, a detail page for each project, and Contact, plus a 404 page for unknown URLs.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>Pop-up → detail page</h3>
+					<p>The modal is replaced by <code>#/projects/:id</code>, so each project has a link of its own, with previous/next links.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>Content → data.js</h3>
+					<p>All text, projects, events, timeline and awards moved out of the HTML into <code>src/data.js</code>. Adding a project means adding one object.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>DOM code → React</h3>
+					<p>The tabs, filters, typing effect and contact form are now React components with state and effects.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="routes-title">
+			<h2 id="routes-title">Routes</h2>
+			<div class="table-wrap"><table>
+				<tr><th>URL</th><th>Page</th><th>Was in the original</th></tr>
+				<tr><td><code>spa.html#/</code></td><td>Home: whoami hero, typing effect, 3 stat boxes (projects, events, awards)</td><td><code>#home</code> section</td></tr>
+				<tr><td><code>#/about</code></td><td>Education &amp; experience timeline, awards &amp; certs</td><td><code>#experience</code> and <code>#awards</code> sections</td></tr>
+				<tr><td><code>#/projects</code></td><td>Tabs, search and tag filters, card grid</td><td><code>#projects</code> section</td></tr>
+				<tr><td><code>#/projects/:id</code></td><td>One project or event: tags, photo gallery, description, previous/next</td><td>The pop-up dialog</td></tr>
+				<tr><td><code>#/contact</code></td><td>LinkedIn and email links, contact form</td><td><code>#contact</code> section</td></tr>
+				<tr><td>anything else</td><td>404: "No such file or directory"</td><td>(new)</td></tr>
+			</table></div>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="files-title">
+			<h2 id="files-title">Files added and changed</h2>
+			<pre class="code-block"><code>charmine-portfolio-website/
+├── index.html            <span class="c"># unchanged: original one-page site</span>
+├── <span class="new">spa.html</span>              <span class="c"># NEW: React Router version</span>
+├── README.md             <span class="c"># CHANGED: new "React Router version" section</span>
+├── css/
+│   ├── style.css         <span class="c"># unchanged, reused by spa.html</span>
+│   └── <span class="new">spa.css</span>           <span class="c"># NEW: active nav link, stat boxes, detail page</span>
+├── js/                   <span class="c"># unchanged (used by index.html only)</span>
+└── <span class="new">src/</span>                  <span class="c"># NEW</span>
+    ├── data.js           <span class="c"># profile, experience, awards, projects &amp; events</span>
+    ├── imports.js        <span class="c"># stands in for import lines (no build step)</span>
+    ├── components/SafeImage.jsx
+    ├── Layout.jsx
+    ├── pages/Home.jsx · About.jsx · Projects.jsx · ProjectDetail.jsx · Contact.jsx · NotFound.jsx
+    ├── App.jsx           <span class="c"># &lt;Routes&gt;</span>
+    └── main.jsx          <span class="c"># &lt;HashRouter&gt; + render</span></code></pre>
+			<p>The site still has no build step. <code>spa.html</code> loads React 18 and React Router 6.26 from a CDN, and Babel compiles the <code>.jsx</code> files in the browser.</p>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="before-after-title">
+			<h2 id="before-after-title">Before vs after</h2>
+			<div class="table-wrap"><table>
+				<tr><th>Feature</th><th>Original (index.html)</th><th>React Router version (spa.html)</th></tr>
+				<tr><td>Navigation</td><td>Scroll links to sections of one long page</td><td>NavLinks to separate pages, with the current page highlighted</td></tr>
+				<tr><td>Project / event details</td><td>Pop-up dialog, no URL of its own</td><td>Own page at <code>#/projects/:id</code>, with previous/next links</td></tr>
+				<tr><td>Project cards</td><td>Written out in HTML</td><td>Generated from <code>items</code> in <code>src/data.js</code></td></tr>
+				<tr><td>Tabs and filters</td><td>DOM code in <code>js/main.js</code></td><td><code>useSearchParams</code> + <code>.filter()</code>, kept in the URL</td></tr>
+				<tr><td>Contact form</td><td>Event listeners on the DOM, opens the email app</td><td>Controlled React form, logs to the console, then offers the email link</td></tr>
+				<tr><td>Missing images</td><td>Placeholder from <code>js/main.js</code></td><td>Same placeholder look, from a <code>SafeImage</code> component</td></tr>
+				<tr><td>Unknown address</td><td>Not applicable</td><td>404 page with a link home</td></tr>
+				<tr><td>Scroll animations</td><td>Reveal on scroll and the filling timeline line</td><td>Not used: each page is short, and the timeline line is drawn in full</td></tr>
+			</table></div>
+		</section>
+
+		<!-- ============== Part 2: how the changes use the Week 13 Session 2 topics ============== -->
+		<section class="resource-panel project-panel" aria-labelledby="topics-title">
+			<h2 id="topics-title">How it uses the Week 13 Session 2 topics</h2>
+			<p>Each change above comes from a topic in <a href="../index.html#session-2">Week 13 Session 2 · React Router</a>.</p>
+			<div class="resource-list panel-gap">
+				<article class="resource-panel">
+					<h3>Topic 1 · What is client-side routing?</h3>
+					<p>The portfolio is now a single-page app: the browser loads <code>spa.html</code> once, and React Router swaps the visible page when the URL changes, instead of the browser requesting a new HTML file. Every page has its own address, so it can be bookmarked and shared, and Back and Forward work.</p>
+					<p class="topic-link"><a href="topic_01_what_is_client_side_routing.html">Open Topic 1</a></p>
+				</article>
+				<article class="resource-panel">
+					<h3>Topic 2 · Setup &amp; BrowserRouter</h3>
+					<p>The app is wrapped in a router in <code>src/main.jsx</code>. It uses <code>HashRouter</code> instead of <code>BrowserRouter</code> because GitHub Pages can't send every path back to one HTML file, so refreshing a page like <code>/projects/2</code> would otherwise show GitHub's 404. With a hash, the URL becomes <code>spa.html#/projects/2</code> and always loads <code>spa.html</code>.</p>
+					<p class="topic-link"><a href="topic_02_setup_and_browserrouter.html">Open Topic 2</a></p>
+				</article>
+				<article class="resource-panel">
+					<h3>Topic 3 · Routes &amp; Route</h3>
+					<p><code>src/App.jsx</code> declares every page as a <code>&lt;Route&gt;</code>: an <code>index</code> route for Home, a dynamic <code>projects/:id</code> route for detail pages, and a catch-all <code>path="*"</code> for the 404 page.</p>
+					<pre class="code-block"><code>&lt;HashRouter&gt;
+  &lt;Routes&gt;
+    &lt;Route path=&quot;/&quot; element={&lt;Layout /&gt;}&gt;
+      &lt;Route index               element={&lt;Home /&gt;} /&gt;
+      &lt;Route path=&quot;about&quot;        element={&lt;About /&gt;} /&gt;
+      &lt;Route path=&quot;projects&quot;     element={&lt;Projects /&gt;} /&gt;
+      &lt;Route path=&quot;projects/:id&quot; element={&lt;ProjectDetail /&gt;} /&gt;
+      &lt;Route path=&quot;contact&quot;      element={&lt;Contact /&gt;} /&gt;
+      &lt;Route path=&quot;*&quot;            element={&lt;NotFound /&gt;} /&gt;
+    &lt;/Route&gt;
+  &lt;/Routes&gt;
+&lt;/HashRouter&gt;</code></pre>
+					<p class="topic-link"><a href="topic_03_routes_and_route.html">Open Topic 3</a></p>
+				</article>
+				<article class="resource-panel">
+					<h3>Topic 4 · Link &amp; NavLink</h3>
+					<p>The old <code>&lt;a href="#projects"&gt;</code> scroll links became <code>NavLink</code>s, which mark the page you are on through <code>isActive</code>. The home link uses <code>end</code> so it is only active on <code>/</code>. Each project card is a <code>&lt;Link&gt;</code> to its detail page, so clicking it never reloads the site.</p>
+					<pre class="code-block"><code>const linkClass = ({ isActive }) =&gt; (isActive ? &#x27;active&#x27; : undefined);
+
+&lt;NavLink to=&quot;/projects&quot; className={linkClass}&gt;./Projects&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/&quot; end className={...}&gt;root@charmine:~&lt;/NavLink&gt;   // &quot;end&quot;: only active on &quot;/&quot;</code></pre>
+					<p class="topic-link"><a href="topic_04_link_and_navlink.html">Open Topic 4</a></p>
+				</article>
+				<article class="resource-panel">
+					<h3>Topic 5 · Router hooks</h3>
+					<p><code>useParams</code> reads the project id from the URL, and an unknown id shows a "No such file" message instead of crashing. <code>useNavigate</code> powers the Back button, going to the filtered list when the page was opened directly. <code>useSearchParams</code> keeps the tab, search and tag filter in the query string, so a filtered view can be shared and Back returns to the same filters.</p>
+					<pre class="code-block"><code>const { id } = useParams();                  // #/projects/proj-villagelink → &quot;proj-villagelink&quot;
+const item = items.find((entry) =&gt; entry.id === id);
+
+// Back: navigate(-1), or the list if the page was opened directly
+const goBack = () =&gt; (location.key === &#x27;default&#x27;
+  ? navigate(`/projects?tab=${item.type}`)
+  : navigate(-1));
+
+const [searchParams, setSearchParams] = useSearchParams();
+const tab = searchParams.get(&#x27;tab&#x27;) || &#x27;project&#x27;;    // #/projects?tab=attended&amp;tag=CTF
+const tag = searchParams.get(&#x27;tag&#x27;) || &#x27;&#x27;;</code></pre>
+					<p class="topic-link"><a href="topic_05_router_hooks.html">Open Topic 5</a></p>
+				</article>
+				<article class="resource-panel">
+					<h3>Topic 6 · Nested routes &amp; Outlet</h3>
+					<p>All pages are nested under one <code>Layout</code> route, so every page shares the same navigation and footer. <code>&lt;Outlet /&gt;</code> in <code>src/Layout.jsx</code> marks where the current page renders inside that layout.</p>
+					<pre class="code-block"><code>&lt;main className=&quot;page&quot;&gt;
+  &lt;Outlet /&gt;            {/* the current page renders here */}
+&lt;/main&gt;</code></pre>
+					<p class="topic-link"><a href="topic_06_nested_routes_and_outlet.html">Open Topic 6</a></p>
+				</article>
+			</div>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="requirements-title">
+			<h2 id="requirements-title">Code challenge requirements</h2>
+			<p>The rebuild follows <a href="exercises_05_code_challenge_portfolio_app.html">Exercise 5 · Code Challenge: 4-Page Portfolio App</a>.</p>
+			<div class="table-wrap"><table>
+				<tr><th>Requirement</th><th>Where it is done</th></tr>
+				<tr><td>Rebuild the portfolio as a React SPA with React Router v6</td><td><code>spa.html</code> loads React 18 and React Router 6.26; routes in <code>src/App.jsx</code></td></tr>
+				<tr><td>Pages: Home, About, Projects, Contact</td><td><code>src/pages/Home.jsx</code>, <code>About.jsx</code>, <code>Projects.jsx</code>, <code>Contact.jsx</code></td></tr>
+				<tr><td>Shared Layout with a NavLink nav</td><td><code>src/Layout.jsx</code>: NavLink + <code>&lt;Outlet /&gt;</code> + footer</td></tr>
+				<tr><td>Projects data in a separate data.js file, not hard-coded in JSX</td><td><code>src/data.js</code></td></tr>
+				<tr><td>Each project links to <code>/projects/:id</code></td><td><code>src/pages/ProjectDetail.jsx</code> with <code>useParams</code></td></tr>
+				<tr><td>Contact page: React-controlled form that logs to the console</td><td><code>src/pages/Contact.jsx</code></td></tr>
+			</table></div>
+			<p>Also added: a 404 page with <code>path="*"</code>, a <code>navigate(-1)</code> Back button, filters kept in the URL with <code>useSearchParams</code>, and a responsive layout.</p>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="earlier-title">
+			<h2 id="earlier-title">Also carried over from earlier topics</h2>
+			<div class="resource-list panel-gap">
+				<article class="resource-panel">
+					<h3>Controlled form · Week 13 Session 1</h3>
+					<p>The contact form keeps the same fields, rules and messages as the original, but every input's value now comes from state and one handler updates it. A valid submit logs the data to the console and then offers a pre-filled email link.</p>
+					<pre class="code-block"><code>const [form, setForm] = useState(INITIAL_FORM);       // single source of truth
+
+function handleChange(e) {                            // ONE handler for every field
+  const { name, type, value, checked } = e.target;
+  setForm((prev) =&gt; ({ ...prev, [name]: type === &#x27;checkbox&#x27; ? checked : value }));
+}</code></pre>
+					<p class="topic-link"><a href="../week13_1/portfolio-website-changes.html">Session 1 portfolio changes</a></p>
+				</article>
+				<article class="resource-panel">
+					<h3>useEffect with cleanup · Week 12</h3>
+					<p>The typing effect, the Escape key handler on the full-size image viewer, scrolling to the top on each page change, and the browser tab title on detail pages all use effects that clean up after themselves.</p>
+					<pre class="code-block"><code>useEffect(() =&gt; {
+  const timer = setTimeout(() =&gt; { /* type or delete one letter */ }, delay);
+  return () =&gt; clearTimeout(timer);
+}, [words, wordIndex, length, deleting]);</code></pre>
+				</article>
+			</div>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="fixes-title">
+			<h2 id="fixes-title">Content fixes found along the way</h2>
+			<p>These also affect the original site and are worth fixing in both versions.</p>
+			<ul>
+				<li><strong>Wrong file extensions.</strong> Four images were listed with the wrong extension, e.g. <code>proj-threat-intel-visualisation.png</code> when the file is <code>.jpeg</code>. The new version points to the real files.</li>
+				<li><strong>Placeholder descriptions.</strong> 20 of the 21 projects and events still say "Add a description of this project / event here." The new version hides that text, so those detail pages show only the title, tags and photos.</li>
+				<li><strong>Missing photos.</strong> UX Design in Web Development has no thumbnail or gallery photos, and several gallery photos listed in the data are not in <code>images/details/</code>. The Game Facilitator (SCT '25) card had no thumbnail, so it uses its first gallery photo.</li>
+			</ul>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="run-title">
+			<h2 id="run-title">Run and deploy</h2>
+			<p>Because Babel loads the <code>.jsx</code> files over the network, <code>spa.html</code> needs a web server; double-clicking it shows a message saying so.</p>
+			<pre class="code-block"><code>python -m http.server 8000
+# then open http://localhost:8000/spa.html</code></pre>
+			<p>On GitHub Pages it works as is: <a href="https://charmine24.github.io/charmine-portfolio-website/spa.html" target="_blank" rel="noopener">charmine24.github.io/charmine-portfolio-website/spa.html</a>.</p>
+		</section>
+	</main>
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+</body>
+</html>
