@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 7 | React Router v6 Cheat Sheet</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid .panel { margin: 0; }
+    .grid pre { margin-bottom: 0; }
+    .grid h2 { margin-top: 0; font-size: 1rem; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>React Router v6 Cheat Sheet</h1>
+  <p class="lead">Everything from this week on one page.</p>
+
+  <div class="grid">
+    <section class="panel"><h2>Install</h2><pre><code>npm install react-router-dom</code></pre></section>
+    <section class="panel"><h2>Wrap the app</h2><pre><code>&lt;BrowserRouter&gt;&lt;App /&gt;&lt;/BrowserRouter&gt;
+// GitHub Pages: &lt;HashRouter&gt;</code></pre></section>
+    <section class="panel"><h2>Define routes</h2><pre><code>&lt;Routes&gt;
+  &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+  &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+&lt;/Routes&gt;</code></pre></section>
+    <section class="panel"><h2>Navigate</h2><pre><code>&lt;Link to="/about"&gt;About&lt;/Link&gt;
+&lt;NavLink to="/blog"&gt;Blog&lt;/NavLink&gt;</code></pre></section>
+    <section class="panel"><h2>URL params</h2><pre><code>path="/post/:id"
+const { id } = useParams()   // a string</code></pre></section>
+    <section class="panel"><h2>Programmatic navigation</h2><pre><code>const nav = useNavigate()
+nav('/home')
+nav(-1)                      // browser back
+nav('/x', { replace: true }) // no history entry</code></pre></section>
+    <section class="panel"><h2>Nested routes</h2><pre><code>&lt;Route element={&lt;Layout /&gt;}&gt;
+  &lt;Route index element={&lt;Home /&gt;} /&gt;
+  &lt;Route path="blog" element={&lt;Blog /&gt;} /&gt;
+&lt;/Route&gt;
+// Layout contains &lt;Outlet /&gt;</code></pre></section>
+    <section class="panel"><h2>Query strings</h2><pre><code>const [sp, setSp] = useSearchParams()
+sp.get('q')            // read
+setSp({ q: 'react' })  // update</code></pre></section>
+    <section class="panel"><h2>Active link style</h2><pre><code>&lt;NavLink to="/about"
+  className={({ isActive }) =&gt;
+    isActive ? 'nav-link active' : 'nav-link'}&gt;</code></pre></section>
+  </div>
+
+  <h2>Common mistakes</h2>
+  <table>
+    <tr><th>Mistake</th><th>Fix</th></tr>
+    <tr><td><code>&lt;a href="/about"&gt;</code> inside the app</td><td><code>&lt;Link to="/about"&gt;</code> (no reload, state kept)</td></tr>
+    <tr><td><code>path="*"</code> placed first</td><td>Put the catch-all last</td></tr>
+    <tr><td>Child route <code>path="/blog"</code></td><td>Child paths are relative: <code>path="blog"</code></td></tr>
+    <tr><td>Layout shows but the page is missing</td><td>Add <code>&lt;Outlet /&gt;</code> inside the layout</td></tr>
+    <tr><td><code>courses.find(c =&gt; c.id === id)</code> finds nothing</td><td><code>useParams</code> gives strings: compare with <code>Number(id)</code></td></tr>
+    <tr><td>Refresh on <code>/projects/2</code> shows a 404 on GitHub Pages</td><td>Use <code>HashRouter</code>, or copy <code>index.html</code> to <code>404.html</code></td></tr>
+  </table>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 13 · React Router</footer>
+  <script>
+
+  </script>
+</body>
+</html>
