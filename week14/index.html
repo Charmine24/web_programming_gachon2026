@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Week 14 | API Integration in HTML</title>
+	<link rel="stylesheet" href="../style.css">
+	<style>
+		.lab-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+		.lab-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); }
+		.lab-card h3 { margin-bottom: 6px; }
+		.lab-card p { color: var(--muted); }
+		.lab-card .file-link { margin-top: auto; padding-top: 8px; }
+		@media (max-width: 620px) { .lab-card { padding: 18px; } }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header class="site-header">
+		<div class="header-inner">
+			<p class="eyebrow">Yang Kaijing Charmine · Web Programming (K0126_002)</p>
+			<h1>Week 14<br>API Integration</h1>
+			<p class="intro">Fetching data in React: the loading, error and data pattern, fetching in useEffect, cancelling with AbortController, sending data with POST, PUT and DELETE, and CORS and environment variables. Every page is a standalone HTML file with written JavaScript.</p>
+			<nav class="page-nav" aria-label="Course navigation">
+				<a href="../index.html">Course home</a>
+				<a href="../week2/index.html">Week 2 · HTML</a>
+				<a href="../week3/index.html">Week 3 · CSS</a>
+				<a href="../week5/index.html">Week 5 · DOM &amp; JS</a>
+				<a href="../week7/index.html">Week 7 · Fetch API</a>
+				<a href="../week8/index.html">Week 8 · Forms</a>
+				<a href="../week9/index.html">Week 9 · Accessibility</a>
+				<a href="../week10/index.html">Week 10 · Git &amp; Pages</a>
+				<a href="../week11/index.html">Week 11 · React</a>
+				<a href="../week12/index.html">Week 12 · React State</a>
+				<a href="../week13/index.html">Week 13 · React Forms</a>
+				<a href="index.html" aria-current="page">Week 14 · API Integration</a>
+			</nav>
+		</div>
+	</header>
+	<main id="main-content" tabindex="-1">
+		<section class="resource-panel project-panel" aria-labelledby="topics-title">
+			<h2 id="topics-title">Topics</h2>
+			<p>Each topic is a standalone HTML file with its script written inside the page.</p>
+			<div class="lab-grid" id="topic-list"></div>
+		</section>
+
+		<div class="section-lead"><div><h2>Exercises</h2><p>Each exercise is its own HTML file.</p></div><div class="legend" aria-label="Exercise status"><span>Interactive</span></div></div>
+		<section class="week-list session-list" id="session-list" aria-label="Week 14 exercise sessions"></section>
+	</main>
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+	<script>
+		// The files for this week. Each entry links to its own standalone HTML file.
+		const weekFiles = {
+			"topics": [
+				{
+					"id": "topic-01-loading-error-data-pattern",
+					"title": "Topic 1 · The Loading / Error / Data Pattern",
+					"description": "Three pieces of state (loading, error, data) and what to show for each.",
+					"href": "week14_1/topic_01_loading_error_data_pattern.html"
+				},
+				{
+					"id": "topic-02-fetching-in-useeffect",
+					"title": "Topic 2 · Fetching in useEffect",
+					"description": "Fetching when a component mounts or a dependency changes.",
+					"href": "week14_1/topic_02_fetching_in_useeffect.html"
+				},
+				{
+					"id": "topic-03-cleanup-with-abortcontroller",
+					"title": "Topic 3 · Cleanup with AbortController",
+					"description": "Cancelling a request when the component unmounts or the input changes.",
+					"href": "week14_1/topic_03_cleanup_with_abortcontroller.html"
+				},
+				{
+					"id": "topic-04-sending-data-post-put-delete",
+					"title": "Topic 4 · Sending Data (POST / PUT / DELETE)",
+					"description": "Creating, updating and deleting data with fetch options and a JSON body.",
+					"href": "week14_1/topic_04_sending_data_post_put_delete.html"
+				},
+				{
+					"id": "topic-05-cors-and-environment-variables",
+					"title": "Topic 5 · CORS Basics & Environment Variables",
+					"description": "Why browsers block some requests, and keeping API URLs and keys in environment variables.",
+					"href": "week14_1/topic_05_cors_and_environment_variables.html"
+				},
+				{
+					"id": "topic-06-api-integration-cheat-sheet",
+					"title": "Topic 6 · API Integration Cheat Sheet",
+					"description": "A one-page summary of the fetch patterns from this week.",
+					"href": "week14_1/topic_06_api_integration_cheat_sheet.html"
+				}
+			],
+			"sessions": [
+				{
+					"name": "Session 1",
+					"files": [
+						{
+							"id": "exercise-01-why-useeffect-cannot-be-async",
+							"title": "Exercise 1 · Why useEffect Cannot Be async",
+							"description": "Why the effect function itself cannot be async, and the pattern to use instead.",
+							"href": "week14_1/exercise_01_why_useeffect_cannot_be_async.html"
+						},
+						{
+							"id": "exercise-02-fetch-post-component",
+							"title": "Exercise 2 · PostDetail Component",
+							"description": "A component that fetches post #1 from JSONPlaceholder on mount and shows its title or an error.",
+							"href": "week14_1/exercise_02_fetch_post_component.html"
+						},
+						{
+							"id": "exercise-03-json-parse-vs-response-json",
+							"title": "Exercise 3 · JSON.parse vs response.json()",
+							"description": "The difference between JSON.parse and response.json().",
+							"href": "week14_1/exercise_03_json_parse_vs_response_json.html"
+						},
+						{
+							"id": "exercise-04-check-status-and-content-type",
+							"title": "Exercise 4 · Check Status and Content-Type",
+							"description": "Checking response.ok and the Content-Type header before reading the body.",
+							"href": "week14_1/exercise_04_check_status_and_content_type.html"
+						},
+						{
+							"id": "challenge-01-github-repository-explorer",
+							"title": "Challenge · GitHub Repository Explorer",
+							"description": "Search a GitHub username and see their 10 most recently updated repositories.",
+							"href": "week14_1/challenge_01_github_repository_explorer.html"
+						}
+					]
+				}
+			]
+		};
+
+		const fileCard = (file) => `
+			<article class="lab-card" id="${file.id}">
+				<h3>${file.title}</h3>
+				<p>${file.description}</p>
+				<p class="file-link"><a href="${encodeURI(file.href)}">Open HTML file</a></p>
+			</article>`;
+
+		document.getElementById("topic-list").innerHTML = weekFiles.topics.map(fileCard).join("");
+
+		document.getElementById("session-list").innerHTML = weekFiles.sessions.map((session, index) => `
+			<details id="session-${index + 1}" class="week session-details" open>
+				<summary><span class="week-number">${index + 1}</span><span class="week-title"><h3>${session.name}</h3><p>${session.files.length} file${session.files.length === 1 ? "" : "s"}</p></span></summary>
+				<div class="sessions"><div class="lab-grid">${session.files.map(fileCard).join("")}</div></div>
+			</details>`).join("");
+	</script>
+</body>
+</html>

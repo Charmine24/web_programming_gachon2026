@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Challenge 1 | GitHub Repository Explorer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    input, select { max-width: 100%; }
+    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+
+    .spinner { display: inline-block; width: 1.1rem; height: 1.1rem; margin-right: .45rem; vertical-align: -3px; border: 3px solid #cfe9f1; border-top-color: #1f9fbf; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+    .state { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .state.loading { color: #1d4ed8; background: #dbeafe; }
+    .state.error { color: #b42318; background: #fee4e2; }
+    .state.data { color: #15803d; background: #dcfce7; }
+    .state.idle { color: #4b5563; background: #eef0f6; }
+    .json { max-height: 220px; }
+
+    .search { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .search input { flex: 1 1 220px; }
+    .search button { margin: 0; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin: 1rem 0 .4rem; }
+    .profile { display: flex; gap: .7rem; align-items: center; }
+    .profile img { width: 44px; height: 44px; border-radius: 50%; }
+    .repos { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin: .6rem 0 0; padding: 0; list-style: none; }
+    .repo { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; color: inherit; background: #fff; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .repo:hover, .repo:focus-visible { border-color: #1f9fbf; box-shadow: 0 6px 16px rgba(31, 159, 191, .15); transform: translateY(-2px); outline: none; }
+    .repo h3 { margin: 0; color: #17809a; font-size: 1rem; overflow-wrap: anywhere; }
+    .repo p { margin: 0; color: #4b5563; font-size: .9rem; }
+    .repo .meta { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: auto; padding-top: .4rem; color: #4b5563; font-size: .82rem; }
+    .lang-dot { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; border-radius: 50%; background: #94a3b8; vertical-align: -1px; }
+    .loading-box { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 120px; color: #4b5563; }
+    .loading-box .spinner { width: 1.6rem; height: 1.6rem; }
+    .empty { padding: 1.2rem; border: 1px dashed #cbd5e1; border-radius: 10px; color: #6b7280; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { .repo { transition: none; } .repo:hover { transform: none; } }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>🎯 Challenge 1 · GitHub Repository Explorer</h1>
+  <p class="lead">Search a GitHub username and see their 10 most recently updated repositories.</p>
+
+  <ul class="requirements">
+    <li>✅ Text input for a GitHub username</li>
+    <li>✅ Fetches <code>https://api.github.com/users/{username}/repos?per_page=10&amp;sort=updated</code></li>
+    <li>✅ Loading spinner while fetching</li>
+    <li>✅ Repo cards: name, description, stars ⭐, language, last updated</li>
+    <li>✅ Error message for invalid usernames (404)</li>
+    <li>✅ Click a card to open the repo on GitHub (<code>html_url</code>)</li>
+    <li>✅ Bonus: language filter dropdown</li>
+  </ul>
+  <div class="panel" id="app"></div>
+  <p class="tip">💡 Try <code>octocat</code>, <code>gaearon</code> or <code>torvalds</code>, and a made-up name like <code>no-such-user-zz9</code> for the 404. GitHub allows 60 requests per hour without a token; the app tells you if you hit that limit.</p>
+  <div class="log-head"><h2>Console</h2><button type="button" class="secondary" id="clear-log">Clear</button></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <h2>React version (with JSX)</h2>
+  <pre><code>import { useState, useEffect } from &#x27;react&#x27;
+
+function RepoExplorer() {
+  const [input, setInput]       = useState(&#x27;&#x27;)
+  const [username, setUsername] = useState(&#x27;&#x27;)   // only changes on submit
+  const [repos, setRepos]       = useState([])
+  const [isLoading, setLoading] = useState(false)
+  const [error, setError]       = useState(null)
+  const [language, setLanguage] = useState(&#x27;All&#x27;)
+
+  useEffect(() =&gt; {
+    if (!username) return
+    const controller = new AbortController()
+    const load = async () =&gt; {
+      try {
+        setLoading(true); setError(null); setRepos([]); setLanguage(&#x27;All&#x27;)
+        const res = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=10&amp;sort=updated`,
+          { signal: controller.signal }
+        )
+        if (res.status === 404) throw new Error(`User &quot;${username}&quot; was not found on GitHub.`)
+        if (res.status === 403) throw new Error(&#x27;GitHub rate limit reached. Try again later.&#x27;)
+        if (!res.ok) throw new Error(`HTTP error: ${res.status}`)
+        setRepos(await res.json())
+      } catch (e) {
+        if (e.name !== &#x27;AbortError&#x27;) setError(e.message)
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
+    }
+    load()
+    return () =&gt; controller.abort()   // a newer search cancels the old one
+  }, [username])
+
+  const languages = [&#x27;All&#x27;, ...new Set(repos.map(r =&gt; r.language || &#x27;Other&#x27;))]
+  const shown = language === &#x27;All&#x27; ? repos : repos.filter(r =&gt; (r.language || &#x27;Other&#x27;) === language)
+
+  return (
+    &lt;&gt;
+      &lt;form onSubmit={e =&gt; { e.preventDefault(); setUsername(input.trim()) }}&gt;
+        &lt;input value={input} onChange={e =&gt; setInput(e.target.value)} placeholder=&quot;GitHub username&quot; /&gt;
+        &lt;button disabled={!input.trim() || isLoading}&gt;Search&lt;/button&gt;
+      &lt;/form&gt;
+
+      {isLoading &amp;&amp; &lt;div className=&quot;spinner&quot; /&gt;}
+      {error &amp;&amp; &lt;p role=&quot;alert&quot;&gt;{error}&lt;/p&gt;}
+
+      {repos.length &gt; 0 &amp;&amp; (
+        &lt;select value={language} onChange={e =&gt; setLanguage(e.target.value)}&gt;
+          {languages.map(l =&gt; &lt;option key={l}&gt;{l}&lt;/option&gt;)}
+        &lt;/select&gt;
+      )}
+
+      &lt;ul&gt;
+        {shown.map(repo =&gt; (
+          &lt;li key={repo.id}&gt;
+            &lt;a href={repo.html_url} target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+              &lt;h3&gt;{repo.name}&lt;/h3&gt;
+              &lt;p&gt;{repo.description || &#x27;No description&#x27;}&lt;/p&gt;
+              &lt;span&gt;⭐ {repo.stargazers_count}&lt;/span&gt;
+              &lt;span&gt;{repo.language || &#x27;Other&#x27;}&lt;/span&gt;
+              &lt;span&gt;Updated {new Date(repo.updated_at).toLocaleDateString()}&lt;/span&gt;
+            &lt;/a&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · API Integration with React</footer>
+  <script>
+    // ---------------------------------------------------------------
+    // mini-hooks: a small imitation of React's useState, useEffect and
+    // useRef, so this page runs straight in the browser (no build step).
+    // A component is a function that returns a DOM element.
+    // root.render(Component, props) mounts or re-renders it;
+    // root.unmount() runs every effect cleanup and removes it.
+    // ---------------------------------------------------------------
+    let currentRoot = null;
+    function useState(initial) { return currentRoot.useState(initial); }
+    function useEffect(effect, deps) { return currentRoot.useEffect(effect, deps); }
+    function useRef(initial) { return currentRoot.useRef(initial); }
+
+    function createRoot(container) {
+      let Component = null, props = {}, hooks = [], cursor = 0, queued = false, effects = [];
+      const api = {
+        useState(initial) {
+          const i = cursor++;
+          if (!hooks[i]) hooks[i] = { value: typeof initial === 'function' ? initial() : initial };
+          const slot = hooks[i];
+          const setValue = (next) => {
+            const value = typeof next === 'function' ? next(slot.value) : next;
+            if (Object.is(value, slot.value)) return; // same value: no re-render
+            slot.value = value;
+            schedule();
+          };
+          return [slot.value, setValue];
+        },
+        useRef(initial) {
+          const i = cursor++;
+          if (!hooks[i]) hooks[i] = { current: initial };
+          return hooks[i];
+        },
+        useEffect(effect, deps) {
+          const i = cursor++;
+          const slot = hooks[i];
+          // Run when: first render, no dependency array, or any dependency changed
+          const changed = !slot || !deps || deps.some((d, k) => !Object.is(d, slot.deps[k]));
+          if (!slot) hooks[i] = { deps: null, cleanup: null };
+          if (changed) effects.push(() => {
+            const s = hooks[i];
+            if (s.cleanup) s.cleanup(); // clean up the previous run first
+            s.deps = deps;
+            const result = effect();
+            s.cleanup = typeof result === 'function' ? result : null;
+          });
+        },
+        render(NextComponent, nextProps = {}) {
+          if (Component && NextComponent !== Component) api.unmount();
+          Component = NextComponent;
+          props = nextProps;
+          draw();
+        },
+        unmount() {
+          hooks.forEach((s) => { if (s && s.cleanup) s.cleanup(); });
+          hooks = [];
+          Component = null;
+          container.replaceChildren();
+        }
+      };
+      function schedule() {
+        if (queued || !Component) return; // unmounted components do not re-render
+        queued = true;
+        queueMicrotask(() => { queued = false; draw(); });
+      }
+      function draw() {
+        if (!Component) return;
+        cursor = 0;
+        effects = [];
+        // Keep keyboard focus and caret position when the DOM is replaced
+        const active = document.activeElement;
+        const focusId = active && active.id && container.contains(active) ? active.id : null;
+        let caret = null;
+        try { caret = focusId ? [active.selectionStart, active.selectionEnd] : null; } catch (e) { caret = null; }
+        const previous = currentRoot;
+        currentRoot = api;
+        const node = Component(props);
+        currentRoot = previous;
+        container.replaceChildren(node);
+        if (focusId) {
+          const again = document.getElementById(focusId);
+          if (again) {
+            again.focus();
+            let placed = false;
+            try { if (caret && caret[0] != null) { again.setSelectionRange(caret[0], caret[1]); placed = true; } } catch (e) { placed = false; }
+            // email and number inputs have no caret API: re-setting the value puts the caret at the end
+            if (!placed && (again.tagName === 'TEXTAREA' || (again.tagName === 'INPUT' && !['checkbox', 'radio'].includes(again.type)))) {
+              const value = again.value;
+              again.value = '';
+              again.value = value;
+            }
+          }
+        }
+        effects.forEach((run) => run()); // effects run AFTER the new DOM is on the page
+      }
+      return api;
+    }
+
+    // Turn an HTML string into one element
+    function el(html) {
+      const t = document.createElement('template');
+      t.innerHTML = html.trim();
+      if (t.content.childElementCount === 1) return t.content.firstElementChild;
+      const wrap = document.createElement('div');
+      wrap.append(t.content);
+      return wrap;
+    }
+
+    // Escape text before putting it into HTML (prevents XSS from API data)
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // console.log that also prints into the on-page console box
+    function log(...args) {
+      console.log(...args);
+      const box = document.getElementById('log');
+      if (!box) return;
+      const line = document.createElement('div');
+      line.textContent = args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ');
+      box.append(line);
+      box.scrollTop = box.scrollHeight;
+    }
+    document.getElementById('clear-log')?.addEventListener('click', () => { document.getElementById('log').replaceChildren(); });
+    // ---------------------------------------------------------------
+
+    const LANG_COLORS = { JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5', Java: '#b07219', 'C++': '#f34b7d', C: '#555555', 'C#': '#178600', Go: '#00ADD8', Rust: '#dea584', Ruby: '#701516', PHP: '#4F5D95', HTML: '#e34c26', CSS: '#563d7c', Shell: '#89e051', Swift: '#F05138', Kotlin: '#A97BFF', Dart: '#00B4AB', Vue: '#41b883' };
+    const nf = new Intl.NumberFormat();
+
+    function RepoExplorer() {
+      const [input, setInput] = useState('');
+      const [username, setUsername] = useState('');
+      const [repos, setRepos] = useState([]);
+      const [owner, setOwner] = useState(null);
+      const [isLoading, setLoading] = useState(false);
+      const [error, setError] = useState(null);
+      const [language, setLanguage] = useState('All');
+
+      useEffect(() => {
+        if (!username) return;
+        const controller = new AbortController();
+        const load = async () => {
+          try {
+            setLoading(true); setError(null); setRepos([]); setOwner(null); setLanguage('All');
+            const url = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=10&sort=updated`;
+            log('GET', url);
+            const res = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } });
+            log('<-', res.status, res.ok ? 'OK' : '');
+            if (res.status === 404) throw new Error(`User "${username}" was not found on GitHub. Check the spelling and try again.`);
+            if (res.status === 403 || res.status === 429) throw new Error('GitHub rate limit reached (60 searches per hour without a token). Please try again later.');
+            if (!res.ok) throw new Error(`Something went wrong (HTTP ${res.status}).`);
+            const data = await res.json();
+            setRepos(data);
+            setOwner(data[0] ? data[0].owner : { login: username });
+            log('repos:', data.length);
+          } catch (e) {
+            if (e.name === 'AbortError') { log('previous search aborted'); return; }
+            setError(e.message.startsWith('Failed to fetch') ? 'Could not reach GitHub. Check your internet connection.' : e.message);
+          } finally {
+            if (!controller.signal.aborted) setLoading(false);
+          }
+        };
+        load();
+        return () => controller.abort();
+      }, [username]);
+
+      const languages = ['All', ...new Set(repos.map((r) => r.language || 'Other'))];
+      const shown = language === 'All' ? repos : repos.filter((r) => (r.language || 'Other') === language);
+
+      const card = (r) => `<li><a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.name)} (opens GitHub in a new tab)">
+          <h3>${esc(r.name)}</h3>
+          <p>${r.description ? esc(r.description) : '<span class="muted">No description</span>'}</p>
+          <div class="meta">
+            <span title="Stars">⭐ ${nf.format(r.stargazers_count)}</span>
+            <span><span class="lang-dot" style="background:${LANG_COLORS[r.language] || '#94a3b8'}"></span>${esc(r.language || 'Other')}</span>
+            <span>Updated ${new Date(r.updated_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+          </div>
+        </a></li>`;
+
+      let results = '';
+      if (isLoading) results = '<div class="loading-box" role="status"><span class="spinner" aria-hidden="true"></span>Loading repositories...</div>';
+      else if (error) results = `<p class="error" role="alert">⚠️ ${esc(error)}</p>`;
+      else if (username && repos.length === 0) results = `<div class="empty">@${esc(username)} has no public repositories.</div>`;
+      else if (repos.length) results = `
+        <div class="toolbar">
+          <div class="profile">${owner && owner.avatar_url ? `<img src="${esc(owner.avatar_url)}&s=88" alt="">` : ''}<div><strong>@${esc(owner ? owner.login : username)}</strong><br><span class="muted">${shown.length} of ${repos.length} repos shown</span></div></div>
+          <label>Language <select id="lang">${languages.map((l) => `<option${l === language ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+        </div>
+        <ul class="repos">${shown.map(card).join('')}</ul>`;
+      else results = '<div class="empty">Enter a username to see their repositories.</div>';
+
+      const node = el(`<div>
+        <form class="search" id="search-form" role="search">
+          <label for="username" class="muted">GitHub username</label>
+          <input id="username" value="${esc(input)}" placeholder="e.g. octocat" autocomplete="off" spellcheck="false">
+          <button type="submit" ${!input.trim() || isLoading ? 'disabled' : ''}>Search</button>
+        </form>
+        ${results}
+      </div>`);
+      node.querySelector('#username').addEventListener('input', (e) => setInput(e.target.value));
+      node.querySelector('#search-form').addEventListener('submit', (e) => { e.preventDefault(); const u = input.trim(); if (u) { if (u === username) { setUsername(''); queueMicrotask(() => setUsername(u)); } else setUsername(u); } });
+      const lang = node.querySelector('#lang');
+      if (lang) lang.addEventListener('change', (e) => setLanguage(e.target.value));
+      return node;
+    }
+    createRoot(document.getElementById('app')).render(RepoExplorer);
+  </script>
+</body>
+</html>
