@@ -20,8 +20,8 @@
 	<header class="site-header">
 		<div class="header-inner">
 			<p class="eyebrow">Yang Kaijing Charmine · Web Programming (K0126_002)</p>
-			<h1>Week 14<br>API Integration</h1>
-			<p class="intro">Fetching data in React: the loading, error and data pattern, fetching in useEffect, cancelling with AbortController, sending data with POST, PUT and DELETE, and CORS and environment variables. Every page is a standalone HTML file with written JavaScript.</p>
+			<h1>Week 14<br>APIs &amp; Node.js</h1>
+			<p class="intro">Session 1 covers fetching data in React: the loading, error and data pattern, fetching in useEffect, AbortController, sending data, and CORS. Session 2 covers Node.js: modules, the event loop, the fs, path and http modules, npm, environment variables, and why to move to Express. Every page is a standalone HTML file.</p>
 			<nav class="page-nav" aria-label="Course navigation">
 				<a href="../index.html">Course home</a>
 				<a href="../week2/index.html">Week 2 · HTML</a>
@@ -123,6 +123,125 @@
 							"title": "Challenge · GitHub Repository Explorer",
 							"description": "Search a GitHub username and see their 10 most recently updated repositories.",
 							"href": "week14_1/challenge_01_github_repository_explorer.html"
+						}
+					]
+				},
+				{
+					"name": "Session 2",
+					"files": [
+						{
+							"id": "s2-topic-01-what-is-nodejs",
+							"title": "Topic 1 · What Is Node.js?",
+							"description": "Node.js is a JavaScript runtime built on Chrome's V8 engine.",
+							"href": "week14_2/topic_01_what_is_nodejs.html"
+						},
+						{
+							"id": "s2-topic-02-first-script-and-process",
+							"title": "Topic 2 · Your First Node.js Script",
+							"description": "Save JavaScript in a .js file and run it with node.",
+							"href": "week14_2/topic_02_first_script_and_process.html"
+						},
+						{
+							"id": "s2-topic-03-commonjs-and-es-modules",
+							"title": "Topic 3 · CommonJS and ES Modules",
+							"description": "Splitting code into files with CommonJS (require) and ES Modules (import).",
+							"href": "week14_2/topic_03_commonjs_and_es_modules.html"
+						},
+						{
+							"id": "s2-topic-04-event-loop",
+							"title": "Topic 4 · The Event Loop",
+							"description": "Node runs your JavaScript on one thread, but hands slow work (files, network) to libuv and the operating system.",
+							"href": "week14_2/topic_04_event_loop.html"
+						},
+						{
+							"id": "s2-topic-05-async-patterns-and-error-handling",
+							"title": "Topic 5 · Async Patterns and Error Handling",
+							"description": "Callbacks, then promises, then async/await: three ways to wait for slow work.",
+							"href": "week14_2/topic_05_async_patterns_and_error_handling.html"
+						},
+						{
+							"id": "s2-topic-06-fs-module-read-write",
+							"title": "Topic 6 · The fs Module",
+							"description": "Read, write, append and list files.",
+							"href": "week14_2/topic_06_fs_module_read_write.html"
+						},
+						{
+							"id": "s2-topic-07-path-module",
+							"title": "Topic 7 · The path Module",
+							"description": "Build and take apart file paths safely on every operating system.",
+							"href": "week14_2/topic_07_path_module.html"
+						},
+						{
+							"id": "s2-topic-08-http-server",
+							"title": "Topic 8 · Built-in HTTP Server",
+							"description": "The http module turns a function (req, res) into a web server.",
+							"href": "week14_2/topic_08_http_server.html"
+						},
+						{
+							"id": "s2-topic-09-npm-package-json-and-semver",
+							"title": "Topic 9 · npm, package.json and SemVer",
+							"description": "npm (Node Package Manager) installs third-party libraries.",
+							"href": "week14_2/topic_09_npm_package_json_and_semver.html"
+						},
+						{
+							"id": "s2-topic-10-nodemon-and-popular-packages",
+							"title": "Topic 10 · nodemon and Popular Packages",
+							"description": "nodemon restarts your server every time you save.",
+							"href": "week14_2/topic_10_nodemon_and_popular_packages.html"
+						},
+						{
+							"id": "s2-topic-11-environment-variables-dotenv",
+							"title": "Topic 11 · Environment Variables with dotenv",
+							"description": "Keep settings and secrets (ports, database URLs, API keys) out of your code, in a private .env file that is never committed.",
+							"href": "week14_2/topic_11_environment_variables_dotenv.html"
+						},
+						{
+							"id": "s2-topic-12-why-express",
+							"title": "Topic 12 · Why Move to Express.js?",
+							"description": "Node.js is the runtime; Express is a framework on top of it.",
+							"href": "week14_2/topic_12_why_express.html"
+						},
+						{
+							"id": "s2-topic-13-nodejs-cheat-sheet",
+							"title": "Topic 13 · Node.js Cheat Sheet",
+							"description": "The whole week on one page, plus the key takeaways.",
+							"href": "week14_2/topic_13_nodejs_cheat_sheet.html"
+						},
+						{
+							"id": "s2-exercise-01-readfilesync-vs-readfile",
+							"title": "Exercise 1 · readFileSync vs readFile",
+							"description": "Question: what is the main difference between readFileSync and readFile?",
+							"href": "week14_2/exercise_01_readfilesync_vs_readfile.html"
+						},
+						{
+							"id": "s2-exercise-02-module-exports-vs-exports",
+							"title": "Exercise 2 · module.exports vs exports",
+							"description": "Question: what is the difference between module.exports and exports in CommonJS?",
+							"href": "week14_2/exercise_02_module_exports_vs_exports.html"
+						},
+						{
+							"id": "s2-exercise-03-list-files-and-sizes",
+							"title": "Exercise 3 · List Files and Sizes",
+							"description": "Task: write a Node.js script that reads all files in the current directory and prints their names and sizes.",
+							"href": "week14_2/exercise_03_list_files_and_sizes.html"
+						},
+						{
+							"id": "s2-exercise-04-gitignore-node-modules",
+							"title": "Exercise 4 · Why .gitignore node_modules",
+							"description": "Question: why should node_modules be added to .gitignore?",
+							"href": "week14_2/exercise_04_gitignore_node_modules.html"
+						},
+						{
+							"id": "s2-lab-01-simple-nodejs-server",
+							"title": "Lab · Build a Simple Node.js Server",
+							"description": "An HTTP server with the built-in http module: three routes, a start script, PORT from .env, and the bonus /data route that reads a JSON file.",
+							"href": "week14_2/lab_01_simple_nodejs_server.html"
+						},
+						{
+							"id": "s2-challenge-01-student-grade-calculator",
+							"title": "Challenge · Student Grade Calculator CLI",
+							"description": "A Node.js script, grades.js, that reads students.json, averages each student's scores, gives a letter grade, writes grades.json and prints a table.",
+							"href": "week14_2/challenge_01_student_grade_calculator.html"
 						}
 					]
 				}
