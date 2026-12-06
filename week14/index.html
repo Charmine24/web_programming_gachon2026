@@ -39,61 +39,53 @@
 		</div>
 	</header>
 	<main id="main-content" tabindex="-1">
-		<section class="resource-panel project-panel" aria-labelledby="topics-title">
-			<h2 id="topics-title">Topics</h2>
-			<p>Each topic is a standalone HTML file with its script written inside the page.</p>
-			<div class="lab-grid" id="topic-list"></div>
-		</section>
-
-		<div class="section-lead"><div><h2>Exercises</h2><p>Each exercise is its own HTML file.</p></div><div class="legend" aria-label="Exercise status"><span>Interactive</span></div></div>
-		<section class="week-list session-list" id="session-list" aria-label="Week 14 exercise sessions"></section>
+		<div class="section-lead"><div><h2>Sessions</h2><p>Each topic and exercise is its own HTML file.</p></div><div class="legend" aria-label="Exercise status"><span>Interactive</span></div></div>
+		<section class="week-list session-list" id="session-list" aria-label="Week 14 sessions"></section>
 	</main>
 	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
 	<script>
 		// The files for this week. Each entry links to its own standalone HTML file.
 		const weekFiles = {
-			"topics": [
-				{
-					"id": "topic-01-loading-error-data-pattern",
-					"title": "Topic 1 · The Loading / Error / Data Pattern",
-					"description": "Three pieces of state (loading, error, data) and what to show for each.",
-					"href": "week14_1/topic_01_loading_error_data_pattern.html"
-				},
-				{
-					"id": "topic-02-fetching-in-useeffect",
-					"title": "Topic 2 · Fetching in useEffect",
-					"description": "Fetching when a component mounts or a dependency changes.",
-					"href": "week14_1/topic_02_fetching_in_useeffect.html"
-				},
-				{
-					"id": "topic-03-cleanup-with-abortcontroller",
-					"title": "Topic 3 · Cleanup with AbortController",
-					"description": "Cancelling a request when the component unmounts or the input changes.",
-					"href": "week14_1/topic_03_cleanup_with_abortcontroller.html"
-				},
-				{
-					"id": "topic-04-sending-data-post-put-delete",
-					"title": "Topic 4 · Sending Data (POST / PUT / DELETE)",
-					"description": "Creating, updating and deleting data with fetch options and a JSON body.",
-					"href": "week14_1/topic_04_sending_data_post_put_delete.html"
-				},
-				{
-					"id": "topic-05-cors-and-environment-variables",
-					"title": "Topic 5 · CORS Basics & Environment Variables",
-					"description": "Why browsers block some requests, and keeping API URLs and keys in environment variables.",
-					"href": "week14_1/topic_05_cors_and_environment_variables.html"
-				},
-				{
-					"id": "topic-06-api-integration-cheat-sheet",
-					"title": "Topic 6 · API Integration Cheat Sheet",
-					"description": "A one-page summary of the fetch patterns from this week.",
-					"href": "week14_1/topic_06_api_integration_cheat_sheet.html"
-				}
-			],
 			"sessions": [
 				{
 					"name": "Session 1",
 					"files": [
+						{
+							"id": "topic-01-loading-error-data-pattern",
+							"title": "Topic 1 · The Loading / Error / Data Pattern",
+							"description": "Three pieces of state (loading, error, data) and what to show for each.",
+							"href": "week14_1/topic_01_loading_error_data_pattern.html"
+						},
+						{
+							"id": "topic-02-fetching-in-useeffect",
+							"title": "Topic 2 · Fetching in useEffect",
+							"description": "Fetching when a component mounts or a dependency changes.",
+							"href": "week14_1/topic_02_fetching_in_useeffect.html"
+						},
+						{
+							"id": "topic-03-cleanup-with-abortcontroller",
+							"title": "Topic 3 · Cleanup with AbortController",
+							"description": "Cancelling a request when the component unmounts or the input changes.",
+							"href": "week14_1/topic_03_cleanup_with_abortcontroller.html"
+						},
+						{
+							"id": "topic-04-sending-data-post-put-delete",
+							"title": "Topic 4 · Sending Data (POST / PUT / DELETE)",
+							"description": "Creating, updating and deleting data with fetch options and a JSON body.",
+							"href": "week14_1/topic_04_sending_data_post_put_delete.html"
+						},
+						{
+							"id": "topic-05-cors-and-environment-variables",
+							"title": "Topic 5 · CORS Basics & Environment Variables",
+							"description": "Why browsers block some requests, and keeping API URLs and keys in environment variables.",
+							"href": "week14_1/topic_05_cors_and_environment_variables.html"
+						},
+						{
+							"id": "topic-06-api-integration-cheat-sheet",
+							"title": "Topic 6 · API Integration Cheat Sheet",
+							"description": "A one-page summary of the fetch patterns from this week.",
+							"href": "week14_1/topic_06_api_integration_cheat_sheet.html"
+						},
 						{
 							"id": "exercise-01-why-useeffect-cannot-be-async",
 							"title": "Exercise 1 · Why useEffect Cannot Be async",
@@ -255,7 +247,6 @@
 				<p class="file-link"><a href="${encodeURI(file.href)}">Open HTML file</a></p>
 			</article>`;
 
-		document.getElementById("topic-list").innerHTML = weekFiles.topics.map(fileCard).join("");
 
 		document.getElementById("session-list").innerHTML = weekFiles.sessions.map((session, index) => `
 			<details id="session-${index + 1}" class="week session-details" open>

@@ -39,55 +39,47 @@
 		</div>
 	</header>
 	<main id="main-content" tabindex="-1">
-		<section class="resource-panel project-panel" aria-labelledby="topics-title">
-			<h2 id="topics-title">Topics</h2>
-			<p>Each topic is a standalone HTML file with its script written inside the page.</p>
-			<div class="lab-grid" id="topic-list"></div>
-		</section>
-
-		<div class="section-lead"><div><h2>Exercises</h2><p>Each exercise is its own HTML file.</p></div><div class="legend" aria-label="Exercise status"><span>Interactive</span></div></div>
-		<section class="week-list session-list" id="session-list" aria-label="Week 12 exercise sessions"></section>
+		<div class="section-lead"><div><h2>Sessions</h2><p>Each topic and exercise is its own HTML file.</p></div><div class="legend" aria-label="Exercise status"><span>Interactive</span></div></div>
+		<section class="week-list session-list" id="session-list" aria-label="Week 12 sessions"></section>
 	</main>
 	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
 	<script>
 		// The files for this week. Each entry links to its own standalone HTML file.
 		const weekFiles = {
-			"topics": [
-				{
-					"id": "topic-what-is-state",
-					"title": "Topic 1 · What is state?",
-					"description": "Props are passed in and read-only; state is owned by the component and changes over time.",
-					"href": "week12_1/topic_01_what_is_state.html"
-				},
-				{
-					"id": "topic-usestate-syntax",
-					"title": "Topic 2 · useState syntax",
-					"description": "A value and its setter, initial state types, and lazy initial state.",
-					"href": "week12_1/topic_02_usestate_syntax.html"
-				},
-				{
-					"id": "topic-updating-state",
-					"title": "Topic 3 · Updating state",
-					"description": "Never mutate state; copy objects and arrays, and use functional updates.",
-					"href": "week12_1/topic_03_updating_state.html"
-				},
-				{
-					"id": "topic-multiple-state",
-					"title": "Topic 4 · Multiple state variables",
-					"description": "A registration form that tracks name, email, errors, and submission separately.",
-					"href": "week12_1/topic_04_multiple_state_variables.html"
-				},
-				{
-					"id": "topic-lifting-state",
-					"title": "Topic 5 · Lifting state up",
-					"description": "A parent holds shared state for a Celsius input and a Fahrenheit display.",
-					"href": "week12_1/topic_05_lifting_state_up.html"
-				}
-			],
 			"sessions": [
 				{
 					"name": "Session 1",
 					"files": [
+						{
+							"id": "topic-what-is-state",
+							"title": "Topic 1 · What is state?",
+							"description": "Props are passed in and read-only; state is owned by the component and changes over time.",
+							"href": "week12_1/topic_01_what_is_state.html"
+						},
+						{
+							"id": "topic-usestate-syntax",
+							"title": "Topic 2 · useState syntax",
+							"description": "A value and its setter, initial state types, and lazy initial state.",
+							"href": "week12_1/topic_02_usestate_syntax.html"
+						},
+						{
+							"id": "topic-updating-state",
+							"title": "Topic 3 · Updating state",
+							"description": "Never mutate state; copy objects and arrays, and use functional updates.",
+							"href": "week12_1/topic_03_updating_state.html"
+						},
+						{
+							"id": "topic-multiple-state",
+							"title": "Topic 4 · Multiple state variables",
+							"description": "A registration form that tracks name, email, errors, and submission separately.",
+							"href": "week12_1/topic_04_multiple_state_variables.html"
+						},
+						{
+							"id": "topic-lifting-state",
+							"title": "Topic 5 · Lifting state up",
+							"description": "A parent holds shared state for a Celsius input and a Fahrenheit display.",
+							"href": "week12_1/topic_05_lifting_state_up.html"
+						},
 						{
 							"id": "exercise-toggle-detail",
 							"title": "Exercise 1 · Toggle detail",
@@ -285,7 +277,6 @@
 				<p class="file-link"><a href="${encodeURI(file.href)}">Open HTML file</a></p>
 			</article>`;
 
-		document.getElementById("topic-list").innerHTML = weekFiles.topics.map(fileCard).join("");
 
 		document.getElementById("session-list").innerHTML = weekFiles.sessions.map((session, index) => `
 			<details id="session-${index + 1}" class="week session-details" open>
