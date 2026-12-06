@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 9 | npm, package.json and SemVer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    h3.file { overflow-wrap: anywhere; margin: 1rem 0 -.2rem; font: 600 .82rem/1.4 ui-monospace, Consolas, monospace; color: #17809a; }
+    .terminal { margin: .5rem 0 1rem; border-radius: 8px; overflow: hidden; background: #0f172a; }
+    .terminal .cmd { white-space: pre-wrap; padding: .45rem .8rem; color: #93c5fd; background: #1e293b; font: .8rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .terminal pre { margin: 0; border-radius: 0; color: #a7f3d0; background: #0f172a; }
+    .verified { color: #15803d; font-size: .8rem; font-weight: 600; }
+    .grid2 { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid2 > div { padding: .8rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .grid2 h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .grid2 ul { margin: 0; padding-left: 1.1rem; }
+    .layers { display: grid; gap: .35rem; margin: .6rem 0 1rem; }
+    .layers div { padding: .5rem .8rem; border-radius: 8px; color: #fff; }
+    .layers small { display: block; opacity: .9; }
+    .run-hint { margin: .3rem 0 .8rem; color: #4b5563; font-size: .9rem; }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    input, select { max-width: 100%; }
+    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+
+    .ver { display: flex; gap: .5rem; align-items: stretch; margin: .6rem 0 1rem; }
+    .ver div { flex: 1; padding: .6rem; border-radius: 8px; color: #fff; text-align: center; }
+    .ver b { display: block; font-size: 1.5rem; }
+    .verdict { font-weight: 700; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>npm, package.json and Semantic Versioning</h1>
+  <p class="lead">npm (Node Package Manager) installs third-party libraries. package.json is the project manifest: name, scripts and dependencies.</p>
+
+  <h2>Common commands</h2>
+  <table>
+    <tr><th>Command</th><th>Does</th></tr>
+    <tr><td><code>npm init -y</code></td><td>Create <code>package.json</code> with defaults</td></tr>
+    <tr><td><code>npm install express</code></td><td>Download into <code>node_modules/</code> and add to <code>dependencies</code></td></tr>
+    <tr><td><code>npm install --save-dev nodemon</code> (<code>-D</code>)</td><td>A development-only package (<code>devDependencies</code>)</td></tr>
+    <tr><td><code>npm install</code></td><td>Install <strong>everything</strong> in package.json (after cloning a repo)</td></tr>
+    <tr><td><code>npm run dev</code> / <code>npm start</code></td><td>Run a script from <code>"scripts"</code></td></tr>
+  </table>
+  <div class="terminal"><div class="cmd">$ npm init -y</div><pre>Wrote to ~/my-project/package.json:
+
+{
+  "name": "my-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" &amp;&amp; exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}</pre></div>
+
+  <h2>package.json anatomy</h2>
+  <pre><code>{
+  "name": "my-project",
+  "version": "1.0.0",
+  "description": "My Node.js project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",          // auto-restart on save
+    "test": "echo \"Error: no test\" &amp;&amp; exit 1"
+  },
+  "dependencies": {                       // needed to RUN the app
+    "express": "^5.1.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {                    // only needed while developing
+    "nodemon": "^3.1.0"
+  }
+}</code></pre>
+  <table>
+    <tr><th>File / folder</th><th>Commit to Git?</th></tr>
+    <tr><td><code>package.json</code>: the manifest</td><td>✅ Yes</td></tr>
+    <tr><td><code>package-lock.json</code>: the exact versions installed, for reproducible installs</td><td>✅ Yes</td></tr>
+    <tr><td><code>node_modules/</code>: the downloaded code</td><td>❌ Never: add it to <code>.gitignore</code></td></tr>
+  </table>
+
+  <h2>Semantic Versioning: MAJOR.MINOR.PATCH</h2>
+  <div class="ver">
+    <div style="background:#b42318"><b>5</b>MAJOR<br><small>breaking changes</small></div>
+    <div style="background:#1f9fbf"><b>1</b>MINOR<br><small>new features, compatible</small></div>
+    <div style="background:#15803d"><b>0</b>PATCH<br><small>bug fixes only</small></div>
+  </div>
+  <table>
+    <tr><th>Range</th><th>Means</th><th>Accepts</th></tr>
+    <tr><td><code>^5.1.0</code> (default)</td><td><code>&gt;=5.1.0 &lt;6.0.0</code></td><td>new minor + patch</td></tr>
+    <tr><td><code>~5.1.0</code></td><td><code>&gt;=5.1.0 &lt;5.2.0</code></td><td>patch only</td></tr>
+    <tr><td><code>5.1.0</code></td><td>exactly 5.1.0</td><td>no updates</td></tr>
+  </table>
+
+  <h2>Try the version checker</h2>
+  <div class="panel">
+    <p><label for="range">Range</label><input id="range" value="^5.1.0" size="10" spellcheck="false">
+       <label for="version">Version</label><input id="version" value="5.9.3" size="12" spellcheck="false"></p>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <p class="muted" id="explain"></p>
+    <p>Quick tries:
+      <button type="button" class="secondary" data-v="5.0.9">5.0.9</button>
+      <button type="button" class="secondary" data-v="5.1.0">5.1.0</button>
+      <button type="button" class="secondary" data-v="5.1.7">5.1.7</button>
+      <button type="button" class="secondary" data-v="5.4.2">5.4.2</button>
+      <button type="button" class="secondary" data-v="6.0.0">6.0.0</button>
+      <button type="button" class="secondary" data-v="5.1.0-beta.1">5.1.0-beta.1</button>
+    </p>
+  </div>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · Introduction to Node.js</footer>
+  <script>
+    const parse = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)(?:-([\w.]+))?$/.exec(v.trim()); return m ? { n: [+m[1], +m[2], +m[3]], pre: m[4] || null } : null; };
+    const cmp = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+    function check() {
+      const r = document.getElementById('range').value.trim(); const v = parse(document.getElementById('version').value);
+      const op = r[0] === '^' || r[0] === '~' ? r[0] : ''; const base = parse(op ? r.slice(1) : r);
+      const out = document.getElementById('verdict'); const ex = document.getElementById('explain');
+      if (!v || !base) { out.textContent = 'Type a range like ^5.1.0, ~5.1.0 or 5.1.0, and a version like 5.4.2.'; out.className = 'verdict muted'; ex.textContent = ''; return; }
+      const upper = op === '^' ? (base.n[0] > 0 ? [base.n[0] + 1, 0, 0] : base.n[1] > 0 ? [0, base.n[1] + 1, 0] : [0, 0, base.n[2] + 1]) : op === '~' ? [base.n[0], base.n[1] + 1, 0] : null;
+      let ok; let why;
+      if (!op) { ok = cmp(v.n, base.n) === 0 && v.pre === base.pre; why = `An exact version only accepts ${r}.`; }
+      else {
+        const low = `>=${base.n.join('.')}`; const high = `<${upper.join('.')}`;
+        if (v.pre) { ok = false; why = 'Pre-release versions (with a -tag) are not picked by ordinary ranges.'; }
+        else { ok = cmp(v.n, base.n) >= 0 && cmp(v.n, upper) < 0; why = `${r} means ${low} ${high}.`; }
+      }
+      out.textContent = ok ? `✅ ${v.n.join('.')}${v.pre ? '-' + v.pre : ''} is accepted` : `❌ ${document.getElementById('version').value.trim()} is NOT accepted`;
+      out.className = 'verdict ' + (ok ? 'ok' : 'error'); ex.textContent = why;
+    }
+    document.getElementById('range').addEventListener('input', check);
+    document.getElementById('version').addEventListener('input', check);
+    document.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { document.getElementById('version').value = b.dataset.v; check(); }));
+    check();
+  </script>
+</body>
+</html>

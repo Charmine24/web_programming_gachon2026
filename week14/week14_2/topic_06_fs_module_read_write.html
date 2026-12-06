@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 6 | The fs Module</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    h3.file { overflow-wrap: anywhere; margin: 1rem 0 -.2rem; font: 600 .82rem/1.4 ui-monospace, Consolas, monospace; color: #17809a; }
+    .terminal { margin: .5rem 0 1rem; border-radius: 8px; overflow: hidden; background: #0f172a; }
+    .terminal .cmd { white-space: pre-wrap; padding: .45rem .8rem; color: #93c5fd; background: #1e293b; font: .8rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .terminal pre { margin: 0; border-radius: 0; color: #a7f3d0; background: #0f172a; }
+    .verified { color: #15803d; font-size: .8rem; font-weight: 600; }
+    .grid2 { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid2 > div { padding: .8rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .grid2 h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .grid2 ul { margin: 0; padding-left: 1.1rem; }
+    .layers { display: grid; gap: .35rem; margin: .6rem 0 1rem; }
+    .layers div { padding: .5rem .8rem; border-radius: 8px; color: #fff; }
+    .layers small { display: block; opacity: .9; }
+    .run-hint { margin: .3rem 0 .8rem; color: #4b5563; font-size: .9rem; }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    input, select { max-width: 100%; }
+    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>File System Module (fs)</h1>
+  <p class="lead">Read, write, append and list files. Built in, so there is nothing to install. Prefer the Promise-based version: fs/promises.</p>
+
+  <h2>Reading files</h2>
+  <p class="run-hint">Folder: <code>topic_06_fs_module_read_write/</code></p>
+  <h3 class="file">📄 topic_06_fs_module_read_write/read.js</h3>
+  <pre><code>// read.js -&gt; run: node read.js
+const fs = require('fs');
+const { promises: fsp } = require('fs');
+const path = require('path');
+
+const file = path.join(__dirname, 'notes.txt');
+
+// 1. Synchronous: blocks everything until the file is read (avoid in servers)
+const data = fs.readFileSync(file, 'utf8');
+console.log('[sync] read', data.length, 'characters');
+
+// 2. Callback: Node keeps running, the callback fires later
+fs.readFile(file, 'utf8', (err, text) =&gt; {
+  if (err) return console.error(err);
+  console.log('[callback] first line:', text.split('\n')[0]);
+});
+
+// 3. Promise-based (modern: use this)
+async function read() {
+  const text = await fsp.readFile(file, 'utf8');
+  console.log('[promise] lines:', text.trim().split('\n').length);
+}
+read();
+
+console.log('This line prints BEFORE the callback and promise results.');</code></pre><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+  <div class="terminal"><div class="cmd">$ node read.js</div><pre>[sync] read 87 characters
+This line prints BEFORE the callback and promise results.
+[callback] first line: Week 14 notes
+[promise] lines: 3</pre></div>
+  <p>Notice the order: the last <code>console.log</code> prints <strong>before</strong> the callback and promise results, because those reads happen in the background.</p>
+
+  <h2>Writing, appending, checking, listing</h2>
+  <h3 class="file">📄 topic_06_fs_module_read_write/write.js</h3>
+  <pre><code>// write.js -&gt; run it twice: node write.js
+const { promises: fsp } = require('fs');
+const path = require('path');
+
+const out = path.join(__dirname, 'output.txt');
+const logFile = path.join(__dirname, 'log.txt');
+
+async function writeDemo() {
+  // Write: creates the file, or overwrites it
+  await fsp.writeFile(out, `Hello World! (written at ${new Date().toLocaleTimeString()})`, 'utf8');
+
+  // Append: adds to the end, so the file grows every run
+  await fsp.appendFile(logFile, `New log entry ${new Date().toISOString()}\n`, 'utf8');
+
+  // Check whether a file exists
+  try {
+    await fsp.access(out);
+    console.log('output.txt exists');
+  } catch {
+    console.log('output.txt not found');
+  }
+
+  console.log('output.txt:', await fsp.readFile(out, 'utf8'));
+  const lines = (await fsp.readFile(logFile, 'utf8')).trim().split('\n');
+  console.log(`log.txt now has ${lines.length} line(s)`);
+
+  // List the folder
+  console.log('Folder:', await fsp.readdir(__dirname));
+}
+
+writeDemo().catch((err) =&gt; console.error('Write failed:', err.message));</code></pre>
+  <div class="terminal"><div class="cmd">$ node write.js &amp;&amp; echo "--- second run ---" &amp;&amp; node write.js</div><pre>output.txt exists
+output.txt: Hello World! (written at 11:27:01 AM)
+log.txt now has 1 line(s)
+Folder: [ 'log.txt', 'notes.txt', 'output.txt', 'read.js', 'write.js' ]
+--- second run ---
+output.txt exists
+output.txt: Hello World! (written at 11:27:01 AM)
+log.txt now has 2 line(s)
+Folder: [ 'log.txt', 'notes.txt', 'output.txt', 'read.js', 'write.js' ]</pre></div>
+  <table>
+    <tr><th>Method</th><th>Does</th></tr>
+    <tr><td><code>fsp.readFile(p, 'utf8')</code></td><td>Read a whole file as text</td></tr>
+    <tr><td><code>fsp.writeFile(p, data)</code></td><td>Create, or <strong>overwrite</strong>: only the last content remains</td></tr>
+    <tr><td><code>fsp.appendFile(p, data)</code></td><td>Add to the end: the file grows every run</td></tr>
+    <tr><td><code>fsp.access(p)</code></td><td>Rejects if the file does not exist</td></tr>
+    <tr><td><code>fsp.readdir(dir)</code></td><td>An array of file and folder names</td></tr>
+    <tr><td><code>fsp.stat(p)</code></td><td>Size, dates, <code>isFile()</code>, <code>isDirectory()</code></td></tr>
+  </table>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · Introduction to Node.js</footer>
+  <script>
+
+  </script>
+</body>
+</html>

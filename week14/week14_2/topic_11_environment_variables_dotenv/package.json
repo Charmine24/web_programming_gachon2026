@@ -1,0 +1,13 @@
+{
+  "name": "dotenv-demo",
+  "version": "1.0.0",
+  "description": "Loading environment variables from .env",
+  "main": "config.js",
+  "scripts": {
+    "start": "node config.js",
+    "start:env-file": "node --env-file=.env config-no-dotenv.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 1 | What Is Node.js?</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    h3.file { overflow-wrap: anywhere; margin: 1rem 0 -.2rem; font: 600 .82rem/1.4 ui-monospace, Consolas, monospace; color: #17809a; }
+    .terminal { margin: .5rem 0 1rem; border-radius: 8px; overflow: hidden; background: #0f172a; }
+    .terminal .cmd { white-space: pre-wrap; padding: .45rem .8rem; color: #93c5fd; background: #1e293b; font: .8rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .terminal pre { margin: 0; border-radius: 0; color: #a7f3d0; background: #0f172a; }
+    .verified { color: #15803d; font-size: .8rem; font-weight: 600; }
+    .grid2 { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid2 > div { padding: .8rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .grid2 h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .grid2 ul { margin: 0; padding-left: 1.1rem; }
+    .layers { display: grid; gap: .35rem; margin: .6rem 0 1rem; }
+    .layers div { padding: .5rem .8rem; border-radius: 8px; color: #fff; }
+    .layers small { display: block; opacity: .9; }
+    .run-hint { margin: .3rem 0 .8rem; color: #4b5563; font-size: .9rem; }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    input, select { max-width: 100%; }
+    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>What Is Node.js?</h1>
+  <p class="lead">Node.js is a JavaScript runtime built on Chrome's V8 engine. It runs JavaScript outside the browser: on your computer, a server, or in the cloud.</p>
+
+  <h2>How Node.js is built</h2>
+  <div class="layers">
+    <div style="background:#1f9fbf">Your JavaScript code<small>server.js, routes, logic</small></div>
+    <div style="background:#17809a">Node.js built-in APIs<small>fs, http, path, events, crypto ...</small></div>
+    <div style="background:#2563eb">V8 engine<small>compiles JavaScript to machine code (from Chrome)</small></div>
+    <div style="background:#4338ca">libuv<small>event loop, thread pool, async file and network I/O</small></div>
+    <div style="background:#334155">Operating system<small>files, sockets, processes</small></div>
+  </div>
+  <ul>
+    <li><strong>A runtime, not a language:</strong> it runs JavaScript outside the browser, on the server.</li>
+    <li>Created by <strong>Ryan Dahl in 2009</strong>, now maintained by the OpenJS Foundation.</li>
+    <li><strong>Non-blocking, event-driven I/O:</strong> handles many connections efficiently.</li>
+    <li><strong>Typical uses:</strong> web servers, REST APIs, CLI tools, real-time apps, build tools (Vite runs on Node).</li>
+    <li><strong>npm:</strong> 2M+ packages, the largest package ecosystem.</li>
+  </ul>
+
+  <h2>Browser JavaScript vs Node.js</h2>
+  <div class="grid2">
+    <div><h3>🌐 Browser JavaScript</h3><ul>
+      <li>✅ <code>window</code>, <code>document</code>, the DOM</li>
+      <li>✅ <code>localStorage</code>, <code>alert()</code>, <code>prompt()</code></li>
+      <li>✅ <code>&lt;script&gt;</code> tags and modules</li>
+      <li>❌ Sandbox: no file system access</li>
+      <li>❌ No raw network sockets or child processes</li>
+      <li>User-interface focused</li></ul></div>
+    <div><h3>⬡ Node.js</h3><ul>
+      <li>✅ <code>fs</code> (files), <code>http</code>/<code>net</code> (network)</li>
+      <li>✅ Child processes, <code>process</code>, <code>os</code></li>
+      <li>✅ <code>require()</code> or <code>import</code></li>
+      <li>❌ No <code>window</code>, no DOM</li>
+      <li>❌ No <code>localStorage</code> or other browser APIs</li>
+      <li>Server / system focused</li></ul></div>
+  </div>
+  <p class="tip">💡 Both share the same language: <code>fetch()</code> (Node 18+), ES modules, promises and <code>async/await</code>. But their global objects and built-in APIs differ, so code for one does not automatically work in the other.</p>
+
+  <h2>Installing Node.js</h2>
+  <ol>
+    <li>Download from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> and choose <strong>LTS</strong> (Long-Term Support).</li>
+    <li>Check it worked: <code>node --version</code></li>
+    <li>npm comes bundled: <code>npm --version</code></li>
+    <li>Optional: <strong>nvm</strong> lets you switch versions: <code>nvm install --lts</code> then <code>nvm use --lts</code></li>
+  </ol>
+  <table>
+    <tr><th>Release line (late 2026)</th><th>Status</th></tr>
+    <tr><td>v20</td><td>❌ End of life (April 2026): do not install</td></tr>
+    <tr><td>v22</td><td>LTS, maintenance</td></tr>
+    <tr><td>v24</td><td>✅ LTS, active: a safe choice</td></tr>
+    <tr><td>v26</td><td>Newest line: check its LTS status first</td></tr>
+  </table>
+  <div class="terminal"><div class="cmd">$ node --version &amp;&amp; npm --version</div><pre>v22.23.5
+10.9.9</pre></div>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · Introduction to Node.js</footer>
+  <script>
+
+  </script>
+</body>
+</html>

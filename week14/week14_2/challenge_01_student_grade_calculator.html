@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Challenge 1 | Student Grade Calculator CLI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    h3.file { overflow-wrap: anywhere; margin: 1rem 0 -.2rem; font: 600 .82rem/1.4 ui-monospace, Consolas, monospace; color: #17809a; }
+    .terminal { margin: .5rem 0 1rem; border-radius: 8px; overflow: hidden; background: #0f172a; }
+    .terminal .cmd { white-space: pre-wrap; padding: .45rem .8rem; color: #93c5fd; background: #1e293b; font: .8rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .terminal pre { margin: 0; border-radius: 0; color: #a7f3d0; background: #0f172a; }
+    .verified { color: #15803d; font-size: .8rem; font-weight: 600; }
+    .grid2 { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid2 > div { padding: .8rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .grid2 h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .grid2 ul { margin: 0; padding-left: 1.1rem; }
+    .layers { display: grid; gap: .35rem; margin: .6rem 0 1rem; }
+    .layers div { padding: .5rem .8rem; border-radius: 8px; color: #fff; }
+    .layers small { display: block; opacity: .9; }
+    .run-hint { margin: .3rem 0 .8rem; color: #4b5563; font-size: .9rem; }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    input, select { max-width: 100%; }
+    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+
+    textarea { width: 100%; min-height: 190px; padding: .6rem; border: 1px solid #cbd5e1; border-radius: 8px; font: .85rem/1.5 ui-monospace, Consolas, monospace; }
+    .g { display: inline-block; min-width: 1.8rem; padding: 0 .4rem; border-radius: 999px; color: #fff; font-weight: 700; text-align: center; }
+    .gA { background: #15803d; } .gB { background: #1f9fbf; } .gC { background: #ca8a04; } .gD { background: #ea580c; } .gF { background: #b42318; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>🎯 Challenge 1 · Student Grade Calculator CLI</h1>
+  <p class="lead">A Node.js script, grades.js, that reads students.json, averages each student's scores, gives a letter grade, writes grades.json and prints a table.</p>
+
+  <ul class="requirements">
+    <li>✅ 1. Reads <code>students.json</code> (5 students: <code>[{ name, scores: [n1, n2, n3] }]</code>)</li>
+    <li>✅ 2. Calculates each student's average score</li>
+    <li>✅ 3. Assigns a grade: A (90+), B (80+), C (70+), D (60+), F (below 60)</li>
+    <li>✅ 4. Writes the results to <code>grades.json</code></li>
+    <li>✅ 5. Prints a formatted table to the console</li>
+  </ul>
+
+  <h2>Run it</h2>
+  <pre><code>cd challenge_01_student_grade_calculator
+node grades.js               # or: npm start
+node grades.js my-class.json my-results.json   # optional: other files</code></pre>
+
+  <h3 class="file">📄 challenge_01_student_grade_calculator/students.json</h3>
+  <pre><code>[
+  { "name": "김민준", "scores": [85, 92, 78] },
+  { "name": "이서연", "scores": [95, 88, 97] },
+  { "name": "박지훈", "scores": [72, 65, 80] },
+  { "name": "최유나", "scores": [60, 58, 66] },
+  { "name": "정하은", "scores": [45, 62, 51] }
+]</code></pre>
+  <h3 class="file">📄 challenge_01_student_grade_calculator/grades.js</h3>
+  <pre><code>// grades.js: Student Grade Calculator CLI (Yang Kaijing Charmine, 202699477)
+//
+// Run with:  node grades.js
+//      or:   node grades.js &lt;input.json&gt; &lt;output.json&gt;
+//
+// 1. Reads students.json   2. Averages each student's scores
+// 3. Gives a letter grade  4. Writes grades.json   5. Prints a table
+
+const fs = require('fs/promises');
+const path = require('path');
+
+const inputFile = path.resolve(process.argv[2] || path.join(__dirname, 'students.json'));
+const outputFile = path.resolve(process.argv[3] || path.join(__dirname, 'grades.json'));
+
+// 3. Grade boundaries, checked from the top down
+const GRADES = [
+  { grade: 'A', min: 90 },
+  { grade: 'B', min: 80 },
+  { grade: 'C', min: 70 },
+  { grade: 'D', min: 60 },
+  { grade: 'F', min: -Infinity }
+];
+
+function getGrade(average) {
+  return GRADES.find((g) =&gt; average &gt;= g.min).grade;
+}
+
+// 2. Average, rounded to 2 decimal places
+function average(scores) {
+  const sum = scores.reduce((total, score) =&gt; total + score, 0);
+  return Math.round((sum / scores.length) * 100) / 100;
+}
+
+// Check the file's contents before using them, so a typo gives a clear message
+function validate(students) {
+  if (!Array.isArray(students) || students.length === 0) {
+    throw new Error('the file must contain a non-empty array of students');
+  }
+  students.forEach((s, i) =&gt; {
+    const where = `student #${i + 1}`;
+    if (!s || typeof s.name !== 'string' || !s.name.trim()) throw new Error(`${where} needs a "name"`);
+    if (!Array.isArray(s.scores) || s.scores.length === 0) throw new Error(`${s.name} needs a non-empty "scores" array`);
+    if (!s.scores.every((n) =&gt; typeof n === 'number' &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= 100)) {
+      throw new Error(`${s.name}'s scores must all be numbers from 0 to 100`);
+    }
+  });
+}
+
+// Korean (and other wide) characters take 2 columns in a terminal,
+// so measure the display width instead of .length to keep the table lined up
+function displayWidth(text) {
+  let width = 0;
+  for (const ch of String(text)) {
+    width += /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹏＀-｠￠-￦]/.test(ch) ? 2 : 1;
+  }
+  return width;
+}
+const padEnd = (text, width) =&gt; String(text) + ' '.repeat(Math.max(0, width - displayWidth(text)));
+const padStart = (text, width) =&gt; ' '.repeat(Math.max(0, width - displayWidth(text))) + String(text);
+
+// 5. Print a formatted table with box-drawing borders
+function printTable(results) {
+  const columns = [
+    { title: 'Name', width: Math.max(4, ...results.map((r) =&gt; displayWidth(r.name))), align: 'left', get: (r) =&gt; r.name },
+    { title: 'Scores', width: Math.max(6, ...results.map((r) =&gt; displayWidth(r.scores.join(', ')))), align: 'left', get: (r) =&gt; r.scores.join(', ') },
+    { title: 'Average', width: 7, align: 'right', get: (r) =&gt; r.average.toFixed(2) },
+    { title: 'Grade', width: 5, align: 'right', get: (r) =&gt; r.grade }
+  ];
+  const line = (left, mid, right) =&gt; left + columns.map((c) =&gt; '─'.repeat(c.width + 2)).join(mid) + right;
+  const row = (cells) =&gt; '│' + cells.map((cell, i) =&gt; ` ${columns[i].align === 'right' ? padStart(cell, columns[i].width) : padEnd(cell, columns[i].width)} `).join('│') + '│';
+
+  console.log(line('┌', '┬', '┐'));
+  console.log(row(columns.map((c) =&gt; c.title)));
+  console.log(line('├', '┼', '┤'));
+  results.forEach((r) =&gt; console.log(row(columns.map((c) =&gt; c.get(r)))));
+  console.log(line('└', '┴', '┘'));
+}
+
+async function main() {
+  // 1. Read and parse the input file
+  let students;
+  try {
+    students = JSON.parse(await fs.readFile(inputFile, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') throw new Error(`cannot find ${path.basename(inputFile)}. Create it next to grades.js first.`);
+    if (err instanceof SyntaxError) throw new Error(`${path.basename(inputFile)} is not valid JSON (${err.message})`);
+    throw err;
+  }
+  validate(students);
+
+  // 2 + 3. Average and grade for each student
+  const results = students.map((s) =&gt; {
+    const avg = average(s.scores);
+    return { name: s.name.trim(), scores: s.scores, average: avg, grade: getGrade(avg) };
+  });
+
+  // 4. Write grades.json (pretty-printed, with a small summary)
+  const classAverage = average(results.map((r) =&gt; r.average));
+  const distribution = Object.fromEntries(GRADES.map((g) =&gt; [g.grade, results.filter((r) =&gt; r.grade === g.grade).length]));
+  const report = { generatedAt: new Date().toISOString(), classAverage, distribution, students: results };
+  await fs.writeFile(outputFile, JSON.stringify(report, null, 2) + '\n', 'utf8');
+
+  // 5. Print the table and summary
+  console.log(`\n📊 Student Grades (${results.length} students)\n`);
+  printTable(results);
+  const top = results.reduce((best, r) =&gt; (r.average &gt; best.average ? r : best));
+  console.log(`\nClass average: ${classAverage.toFixed(2)} (${getGrade(classAverage)})`);
+  console.log(`Top student:   ${top.name} (${top.average.toFixed(2)})`);
+  console.log('Grades:        ' + Object.entries(distribution).map(([g, n]) =&gt; `${g}: ${n}`).join('  '));
+  console.log(`\n✅ Results written to ${path.relative(process.cwd(), outputFile) || outputFile}`);
+}
+
+main().catch((err) =&gt; {
+  console.error(`❌ Error: ${err.message}`);
+  process.exitCode = 1;
+});</code></pre>
+
+  <h2>Output</h2><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+  <div class="terminal"><div class="cmd">$ node grades.js</div><pre>
+📊 Student Grades (5 students)
+
+┌────────┬────────────┬─────────┬───────┐
+│ Name   │ Scores     │ Average │ Grade │
+├────────┼────────────┼─────────┼───────┤
+│ 김민준 │ 85, 92, 78 │   85.00 │     B │
+│ 이서연 │ 95, 88, 97 │   93.33 │     A │
+│ 박지훈 │ 72, 65, 80 │   72.33 │     C │
+│ 최유나 │ 60, 58, 66 │   61.33 │     D │
+│ 정하은 │ 45, 62, 51 │   52.67 │     F │
+└────────┴────────────┴─────────┴───────┘
+
+Class average: 72.93 (C)
+Top student:   이서연 (93.33)
+Grades:        A: 1  B: 1  C: 1  D: 1  F: 1
+
+✅ Results written to grades.json</pre></div>
+  <h3 class="file">📄 grades.json (written by the script)</h3>
+  <div class="terminal"><div class="cmd">$ cat grades.json</div><pre>{
+  "generatedAt": "2026-12-06T02:34:56.399Z",
+  "classAverage": 72.93,
+  "distribution": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1,
+    "F": 1
+  },
+  "students": [
+    {
+      "name": "김민준",
+      "scores": [
+        85,
+        92,
+        78
+      ],
+      "average": 85,
+      "grade": "B"
+    },
+    {
+      "name": "이서연",
+      "scores": [
+        95,
+        88,
+        97
+      ],
+      "average": 93.33,
+      "grade": "A"
+    },
+    {
+      "name": "박지훈",
+      "scores": [
+        72,
+        65,
+        80
+      ],
+      "average": 72.33,
+      "grade": "C"
+    },
+    {
+      "name": "최유나",
+      "scores": [
+        60,
+        58,
+        66
+      ],
+      "average": 61.33,
+      "grade": "D"
+    },
+    {
+      "name": "정하은",
+      "scores": [
+        45,
+        62,
+        51
+      ],
+      "average": 52.67,
+      "grade": "F"
+    }
+  ]
+}</pre></div>
+
+  <h2>Bad input gives a clear message, not a crash</h2><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+  <div class="terminal"><div class="cmd">$ node grades.js missing.json</div><pre>❌ Error: cannot find missing.json. Create it next to grades.js first.</pre></div>
+  <div class="terminal"><div class="cmd">$ echo '[{ "name": "Kim", "scores": [90, "ninety"] }]' &gt; bad.json &amp;&amp; node grades.js bad.json out.json</div><pre>❌ Error: Kim's scores must all be numbers from 0 to 100</pre></div>
+
+  <h2>How it works</h2>
+  <table>
+    <tr><th>Step</th><th>Node.js used</th></tr>
+    <tr><td>1. Read the file</td><td><code>await fs.readFile(file, 'utf8')</code> from <code>fs/promises</code>, then <code>JSON.parse</code>. <code>ENOENT</code> and <code>SyntaxError</code> get friendly messages.</td></tr>
+    <tr><td>Check the data</td><td><code>validate()</code>: a non-empty array, every student has a name and scores from 0 to 100</td></tr>
+    <tr><td>2. Average</td><td><code>reduce</code> to sum, divide by the count, round to 2 decimals</td></tr>
+    <tr><td>3. Grade</td><td><code>GRADES.find(g =&gt; average &gt;= g.min)</code>, checking from A down to F</td></tr>
+    <tr><td>4. Write</td><td><code>await fs.writeFile('grades.json', JSON.stringify(report, null, 2))</code>, with a class average and grade counts</td></tr>
+    <tr><td>5. Print</td><td>A box-drawn table. Korean characters are 2 columns wide in a terminal, so <code>displayWidth()</code> pads by display width, not <code>.length</code>, to keep the columns lined up.</td></tr>
+    <tr><td>Paths and arguments</td><td><code>path.join(__dirname, …)</code> finds the files from any folder; <code>process.argv</code> takes optional input/output names; <code>process.exitCode = 1</code> on errors</td></tr>
+  </table>
+
+  <h2>Try it in the browser</h2>
+  <div class="panel">
+    <p>The same grading logic, running on this page. Edit the JSON and press <strong>Calculate</strong>.</p>
+    <label for="json" class="muted">students.json</label>
+    <textarea id="json" spellcheck="false"></textarea>
+    <p><button type="button" id="calc">Calculate</button><button type="button" id="download" class="secondary" disabled>Download grades.json</button><button type="button" id="reset" class="secondary">Reset</button></p>
+    <div id="result" aria-live="polite"></div>
+  </div>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · Introduction to Node.js</footer>
+  <script>
+    const SAMPLE = `[
+  { "name": "김민준", "scores": [85, 92, 78] },
+  { "name": "이서연", "scores": [95, 88, 97] },
+  { "name": "박지훈", "scores": [72, 65, 80] },
+  { "name": "최유나", "scores": [60, 58, 66] },
+  { "name": "정하은", "scores": [45, 62, 51] }
+]`;
+    const GRADES = [{ grade: 'A', min: 90 }, { grade: 'B', min: 80 }, { grade: 'C', min: 70 }, { grade: 'D', min: 60 }, { grade: 'F', min: -Infinity }];
+    const getGrade = (avg) => GRADES.find((g) => avg >= g.min).grade;
+    const average = (s) => Math.round((s.reduce((t, n) => t + n, 0) / s.length) * 100) / 100;
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    function validate(students) {
+      if (!Array.isArray(students) || students.length === 0) throw new Error('the file must contain a non-empty array of students');
+      students.forEach((s, i) => {
+        if (!s || typeof s.name !== 'string' || !s.name.trim()) throw new Error(`student #${i + 1} needs a "name"`);
+        if (!Array.isArray(s.scores) || s.scores.length === 0) throw new Error(`${s.name} needs a non-empty "scores" array`);
+        if (!s.scores.every((n) => typeof n === 'number' && n >= 0 && n <= 100)) throw new Error(`${s.name}'s scores must all be numbers from 0 to 100`);
+      });
+    }
+    let report = null;
+    const json = document.getElementById('json'); const out = document.getElementById('result'); const dl = document.getElementById('download');
+    function calc() {
+      try {
+        let students;
+        try { students = JSON.parse(json.value); } catch (e) { throw new Error(`not valid JSON (${e.message})`); }
+        validate(students);
+        const results = students.map((s) => { const avg = average(s.scores); return { name: s.name.trim(), scores: s.scores, average: avg, grade: getGrade(avg) }; });
+        const classAverage = average(results.map((r) => r.average));
+        const distribution = Object.fromEntries(GRADES.map((g) => [g.grade, results.filter((r) => r.grade === g.grade).length]));
+        report = { generatedAt: new Date().toISOString(), classAverage, distribution, students: results };
+        out.innerHTML = `<table><tr><th>Name</th><th>Scores</th><th>Average</th><th>Grade</th></tr>${results.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.scores.join(', '))}</td><td class="num">${r.average.toFixed(2)}</td><td><span class="g g${r.grade}">${r.grade}</span></td></tr>`).join('')}</table>
+          <p>Class average: <strong>${classAverage.toFixed(2)} (${getGrade(classAverage)})</strong> · ${Object.entries(distribution).map(([g, n]) => `${g}: ${n}`).join(' · ')}</p>`;
+        dl.disabled = false;
+      } catch (e) {
+        report = null; dl.disabled = true;
+        out.innerHTML = `<p class="error" role="alert">❌ Error: ${esc(e.message)}</p>`;
+      }
+    }
+    dl.onclick = () => {
+      if (!report) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' }));
+      a.download = 'grades.json'; a.click(); URL.revokeObjectURL(a.href);
+    };
+    document.getElementById('calc').onclick = calc;
+    document.getElementById('reset').onclick = () => { json.value = SAMPLE; calc(); };
+    json.value = SAMPLE; calc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "http-vs-express",
+  "version": "1.0.0",
+  "scripts": {
+    "http": "node http-version.js",
+    "express": "node express-version.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 5 | Async Patterns and Error Handling</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    h3.file { overflow-wrap: anywhere; margin: 1rem 0 -.2rem; font: 600 .82rem/1.4 ui-monospace, Consolas, monospace; color: #17809a; }
+    .terminal { margin: .5rem 0 1rem; border-radius: 8px; overflow: hidden; background: #0f172a; }
+    .terminal .cmd { white-space: pre-wrap; padding: .45rem .8rem; color: #93c5fd; background: #1e293b; font: .8rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .terminal pre { margin: 0; border-radius: 0; color: #a7f3d0; background: #0f172a; }
+    .verified { color: #15803d; font-size: .8rem; font-weight: 600; }
+    .grid2 { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid2 > div { padding: .8rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .grid2 h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .grid2 ul { margin: 0; padding-left: 1.1rem; }
+    .layers { display: grid; gap: .35rem; margin: .6rem 0 1rem; }
+    .layers div { padding: .5rem .8rem; border-radius: 8px; color: #fff; }
+    .layers small { display: block; opacity: .9; }
+    .run-hint { margin: .3rem 0 .8rem; color: #4b5563; font-size: .9rem; }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    input, select { max-width: 100%; }
+    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>Async Patterns and Error Handling</h1>
+  <p class="lead">Callbacks, then promises, then async/await: three ways to wait for slow work. Whichever you use, handle errors, because unhandled rejections end the process.</p>
+
+  <h2>Four ways to read two files</h2>
+  <p class="run-hint">Folder: <code>topic_05_async_patterns_and_error_handling/</code></p>
+  <h3 class="file">📄 topic_05_async_patterns_and_error_handling/async-patterns.js</h3>
+  <pre><code>// async-patterns.js -&gt; run: node async-patterns.js
+const fs = require('fs');
+const fsp = require('fs/promises');
+const path = require('path');
+
+const A = path.join(__dirname, 'a.txt');
+const B = path.join(__dirname, 'b.txt');
+
+// A read that takes ~100 ms, so the timing difference is visible
+const slowRead = async (file) =&gt; {
+  await new Promise((r) =&gt; setTimeout(r, 100));
+  return fsp.readFile(file, 'utf8');
+};
+
+function callbacks(done) {
+  // 1. Callbacks: nesting grows with every step ("callback hell")
+  fs.readFile(A, 'utf8', (err, a) =&gt; {
+    if (err) return done(err);
+    fs.readFile(B, 'utf8', (err2, b) =&gt; {
+      if (err2) return done(err2);
+      console.log('1. callbacks:  ', a + b);
+      done();
+    });
+  });
+}
+
+function promises() {
+  // 2. Promises: a flat chain with one .catch
+  let a;
+  return fsp.readFile(A, 'utf8')
+    .then((text) =&gt; { a = text; return fsp.readFile(B, 'utf8'); })
+    .then((b) =&gt; console.log('2. promises:   ', a + b))
+    .catch((err) =&gt; console.error(err));
+}
+
+async function asyncAwait() {
+  // 3. async/await: reads like normal code, errors with try/catch
+  try {
+    const a = await fsp.readFile(A, 'utf8');
+    const b = await fsp.readFile(B, 'utf8');
+    console.log('3. async/await:', a + b);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function timing() {
+  // 4. Sequential vs parallel (Promise.all)
+  let t = Date.now();
+  await slowRead(A);
+  await slowRead(B);
+  const seq = Date.now() - t;
+
+  t = Date.now();
+  const [a, b] = await Promise.all([slowRead(A), slowRead(B)]);
+  const par = Date.now() - t;
+  console.log(`4. two 100 ms reads: sequential ~${Math.round(seq / 50) * 50} ms, Promise.all ~${Math.round(par / 50) * 50} ms`);
+  console.log('   Promise.all result:', a + b);
+}
+
+callbacks(async (err) =&gt; {
+  if (err) return console.error(err);
+  await promises();
+  await asyncAwait();
+  await timing();
+});</code></pre><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+  <div class="terminal"><div class="cmd">$ node async-patterns.js</div><pre>1. callbacks:   Hello from a.txt. And hello from b.txt!
+2. promises:    Hello from a.txt. And hello from b.txt!
+3. async/await: Hello from a.txt. And hello from b.txt!
+4. two 100 ms reads: sequential ~200 ms, Promise.all ~100 ms
+   Promise.all result: Hello from a.txt. And hello from b.txt!</pre></div>
+  <table>
+    <tr><th>Pattern</th><th>Good</th><th>Bad</th></tr>
+    <tr><td>Callbacks</td><td>Oldest, works everywhere</td><td>Nests deeper each step ("callback hell"), errors checked by hand</td></tr>
+    <tr><td>Promises</td><td>Flat chain, one <code>.catch</code></td><td>Passing values between steps is awkward</td></tr>
+    <tr><td>async/await ✅</td><td>Reads like normal code, <code>try/catch</code></td><td>Easy to run things one by one when they could run together</td></tr>
+    <tr><td><code>Promise.all</code></td><td>Starts several at once: 2 × 100 ms ≈ 100 ms</td><td>Rejects as soon as one fails</td></tr>
+  </table>
+
+  <h2>Error handling</h2>
+  <h3 class="file">📄 topic_05_async_patterns_and_error_handling/errors.js</h3>
+  <pre><code>// errors.js -&gt; run: node errors.js
+const fs = require('fs');
+const fsp = require('fs/promises');
+
+// 1. Synchronous code: try/catch
+try {
+  fs.readFileSync('missing.txt', 'utf8');
+} catch (err) {
+  console.log('1. Sync read failed:', err.code, '-', err.message);
+}
+
+// 2. Async/await: recover from the expected error, re-throw the rest
+async function safeRead(file) {
+  try {
+    return await fsp.readFile(file, 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return ''; // file not found: recover
+    throw err;                            // anything else: re-throw
+  }
+}
+
+// 3. Global safety net (last resort, for logging)
+process.on('unhandledRejection', (reason) =&gt; {
+  console.log('3. unhandledRejection caught:', reason.code);
+  process.exitCode = 1;
+});
+
+(async () =&gt; {
+  const text = await safeRead('missing.txt');
+  console.log(`2. safeRead returned "${text}" (empty string, no crash)`);
+
+  // A promise that is never awaited and never caught.
+  // Without the handler above, Node 15+ would end the process here.
+  fsp.readFile('missing.txt');
+})();</code></pre>
+  <div class="terminal"><div class="cmd">$ node errors.js</div><pre>1. Sync read failed: ENOENT - ENOENT: no such file or directory, open 'missing.txt'
+2. safeRead returned "" (empty string, no crash)
+3. unhandledRejection caught: ENOENT</pre></div>
+  <table>
+    <tr><th>Situation</th><th>What happens</th></tr>
+    <tr><td><code>try/catch</code> around <code>await</code></td><td>The error is handled right there</td></tr>
+    <tr><td><code>err.code === 'ENOENT'</code></td><td>Expected (file missing): recover, e.g. return an empty string</td></tr>
+    <tr><td>No catch at all</td><td>Node 15+: an unhandled rejection <strong>ends the process</strong></td></tr>
+    <tr><td><code>process.on('unhandledRejection')</code></td><td>A last-resort safety net for logging, not a replacement for catching</td></tr>
+  </table>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · Introduction to Node.js</footer>
+  <script>
+
+  </script>
+</body>
+</html>

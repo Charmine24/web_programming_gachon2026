@@ -1,0 +1,2 @@
+This is data.txt.
+It is read twice: once with readFileSync, once with readFile.

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1 | Build a Simple Node.js Server</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    label { margin-right: .6rem; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
+    th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
+    th { background: #f3f4f8; }
+    .error { color: #b42318; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements li { margin: .3rem 0; }
+    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
+    /* Router demo frame */
+    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
+    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
+    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
+    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
+    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
+    .app-nav .brand { margin-right: auto; font-weight: 700; }
+    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
+    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
+    .nav-link.active { color: #fff; background: #1f9fbf; }
+    .app-main { padding: 1rem 1.1rem; }
+    .app-main > :first-child { margin-top: 0; }
+    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
+    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; }
+    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+    h3.file { overflow-wrap: anywhere; margin: 1rem 0 -.2rem; font: 600 .82rem/1.4 ui-monospace, Consolas, monospace; color: #17809a; }
+    .terminal { margin: .5rem 0 1rem; border-radius: 8px; overflow: hidden; background: #0f172a; }
+    .terminal .cmd { white-space: pre-wrap; padding: .45rem .8rem; color: #93c5fd; background: #1e293b; font: .8rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .terminal pre { margin: 0; border-radius: 0; color: #a7f3d0; background: #0f172a; }
+    .verified { color: #15803d; font-size: .8rem; font-weight: 600; }
+    .grid2 { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid2 > div { padding: .8rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .grid2 h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .grid2 ul { margin: 0; padding-left: 1.1rem; }
+    .layers { display: grid; gap: .35rem; margin: .6rem 0 1rem; }
+    .layers div { padding: .5rem .8rem; border-radius: 8px; color: #fff; }
+    .layers small { display: block; opacity: .9; }
+    .run-hint { margin: .3rem 0 .8rem; color: #4b5563; font-size: .9rem; }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    input, select { max-width: 100%; }
+    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>Lab · Build a Simple Node.js Server</h1>
+  <p class="lead">An HTTP server with the built-in http module: three routes, a start script, PORT from .env, and the bonus /data route that reads a JSON file.</p>
+
+  <ul class="requirements">
+    <li>✅ 1. Create a folder: <code>mkdir node-lab &amp;&amp; cd node-lab</code> (here: <code>lab_01_simple_nodejs_server/</code>)</li>
+    <li>✅ 2. <code>npm init -y</code> → creates <code>package.json</code></li>
+    <li>✅ 3. Create <code>server.js</code> using the <code>http</code> module</li>
+    <li>✅ 4. Routes: <code>GET /</code> → "Welcome", <code>GET /time</code> → current time, 404 for others</li>
+    <li>✅ 5. A <code>"start"</code> script: <code>"node server.js"</code></li>
+    <li>✅ 6. Install dotenv and read <code>PORT</code> from <code>.env</code></li>
+    <li>✅ ★ Bonus: read a JSON file with <code>fs</code> and return it at <code>GET /data</code></li>
+  </ul>
+
+  <h2>Run it</h2>
+  <pre><code>cd lab_01_simple_nodejs_server
+npm install                  # installs dotenv
+cp .env.example .env         # Windows: copy .env.example .env
+npm start                    # or: npm run dev (restarts on save)</code></pre>
+  <p>Then open <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a>, <a href="http://localhost:3000/time" target="_blank" rel="noopener">/time</a> and <a href="http://localhost:3000/data" target="_blank" rel="noopener">/data</a>.</p>
+
+  <h3 class="file">📄 lab_01_simple_nodejs_server/package.json</h3>
+  <pre><code>{
+  "name": "node-lab",
+  "version": "1.0.0",
+  "description": "Week 14 lab: a simple HTTP server with the built-in http module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Yang Kaijing Charmine (202699477)",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}</code></pre>
+  <h3 class="file">📄 lab_01_simple_nodejs_server/.env.example</h3>
+  <pre><code># Copy to .env (never commit .env)
+PORT=3000</code></pre>
+  <h3 class="file">📄 lab_01_simple_nodejs_server/.gitignore</h3>
+  <pre><code>node_modules/
+.env</code></pre>
+  <h3 class="file">📄 lab_01_simple_nodejs_server/data.json</h3>
+  <pre><code>{
+  "course": "Web Programming (K0126_002)",
+  "week": 14,
+  "student": { "name": "Yang Kaijing Charmine", "id": "202699477" },
+  "topics": ["Node.js runtime", "CommonJS and ES Modules", "Event loop", "fs, path, http", "npm and package.json", "dotenv"]
+}</code></pre>
+  <h3 class="file">📄 lab_01_simple_nodejs_server/server.js</h3>
+  <pre><code>// server.js: Week 14 lab (Yang Kaijing Charmine, 202699477)
+// Setup: npm install, copy .env.example to .env, then: npm start
+require('dotenv').config({ quiet: true }); // 6. read PORT from .env (load it first)
+
+const http = require('http');
+const fsp = require('fs/promises');
+const path = require('path');
+
+const PORT = Number(process.env.PORT) || 3000;
+const DATA_FILE = path.join(__dirname, 'data.json');
+
+// Small helpers so every branch sets its status exactly once
+function sendText(res, status, text) {
+  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end(text);
+}
+function sendJson(res, status, body) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(body, null, 2));
+}
+
+const server = http.createServer(async (req, res) =&gt; {
+  // Ignore any ?query string when matching routes
+  const { pathname } = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  console.log(new Date().toISOString(), req.method, req.url);
+
+  try {
+    if (req.method === 'GET' &amp;&amp; pathname === '/') {
+      sendText(res, 200, 'Welcome');
+    } else if (req.method === 'GET' &amp;&amp; pathname === '/time') {
+      sendJson(res, 200, { time: new Date().toISOString() });
+    } else if (req.method === 'GET' &amp;&amp; pathname === '/data') {
+      // Bonus: read a JSON file with fs and return it
+      const data = JSON.parse(await fsp.readFile(DATA_FILE, 'utf8'));
+      sendJson(res, 200, data);
+    } else {
+      sendText(res, 404, 'Not Found');
+    }
+  } catch (err) {
+    // A failed read must not crash the whole server
+    console.error('Error:', err.message);
+    if (!res.headersSent) sendJson(res, 500, { error: 'Internal Server Error' });
+  }
+});
+
+server.listen(PORT, () =&gt; {
+  console.log(`Server running at http://localhost:${PORT}`);
+  console.log('Try: /  /time  /data  /anything-else');
+});</code></pre>
+
+  <h2>Result</h2><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+  <div class="terminal"><div class="cmd">$ npm start   (then, in a second terminal: curl -i ...)</div><pre>$ curl -i localhost:3000/
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+
+Welcome
+
+
+$ curl -i localhost:3000/time
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "time": "2026-12-06T02:34:56.153Z"
+}
+
+
+$ curl -i localhost:3000/data
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "course": "Web Programming (K0126_002)",
+  "week": 14,
+  "student": {
+    "name": "Yang Kaijing Charmine",
+    "id": "202699477"
+  },
+  "topics": [
+    "Node.js runtime",
+    "CommonJS and ES Modules",
+    "Event loop",
+    "fs, path, http",
+    "npm and package.json",
+    "dotenv"
+  ]
+}
+
+
+$ curl -i localhost:3000/other
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+
+Not Found</pre></div>
+  <table>
+    <tr><th>Request</th><th>Status</th><th>Body</th></tr>
+    <tr><td><code>GET /</code></td><td>200</td><td><code>Welcome</code></td></tr>
+    <tr><td><code>GET /time</code></td><td>200</td><td><code>{ "time": "…ISO date…" }</code></td></tr>
+    <tr><td><code>GET /data</code> (bonus)</td><td>200</td><td>The contents of <code>data.json</code></td></tr>
+    <tr><td>Anything else</td><td>404</td><td><code>Not Found</code></td></tr>
+  </table>
+
+  <h2>Design choices</h2>
+  <ul>
+    <li><strong>Status set once per branch</strong> through <code>sendText</code> / <code>sendJson</code>, so the <code>ERR_HTTP_HEADERS_SENT</code> crash from Topic 8 cannot happen.</li>
+    <li><strong>try/catch around the handler:</strong> if <code>data.json</code> is missing or broken, that one request gets a 500 and the server keeps running.</li>
+    <li><strong><code>new URL(req.url, …)</code></strong> so <code>/time?x=1</code> still matches <code>/time</code>.</li>
+    <li><strong><code>path.join(__dirname, 'data.json')</code></strong> so the file is found whatever folder you start the server from.</li>
+    <li><strong>dotenv loaded on the first line</strong>, and <code>.env</code> is in <code>.gitignore</code>; <code>.env.example</code> is the one to commit.</li>
+  </ul>
+  <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · Introduction to Node.js</footer>
+  <script>
+
+  </script>
+</body>
+</html>

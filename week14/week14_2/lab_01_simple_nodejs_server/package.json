@@ -1,0 +1,14 @@
+{
+  "name": "node-lab",
+  "version": "1.0.0",
+  "description": "Week 14 lab: a simple HTTP server with the built-in http module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Yang Kaijing Charmine (202699477)",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

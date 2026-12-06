@@ -1,0 +1,3 @@
+Week 14 notes
+- Node.js runs JavaScript on the server
+- fs, path and http are built in

@@ -1,0 +1,6 @@
+{
+  "course": "Web Programming (K0126_002)",
+  "week": 14,
+  "student": { "name": "Yang Kaijing Charmine", "id": "202699477" },
+  "topics": ["Node.js runtime", "CommonJS and ES Modules", "Event loop", "fs, path, http", "npm and package.json", "dotenv"]
+}
