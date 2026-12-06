@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Week 7 Session 2 score review: the Book Search API task list, what each task required, what was completed, and the evidence.">
+	<title>Score Review | Week 7 Session 2 · Book Search API</title>
+	<link rel="stylesheet" href="../../style.css">
+	<style>
+		.table-wrap { margin: 14px 0 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+		.table-wrap table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .92rem; background: var(--panel); }
+		.table-wrap th, .table-wrap td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+		.table-wrap th { color: var(--accent-dark); background: #fff6fa; font: 700 .76rem "Trebuchet MS", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+		.table-wrap tr:last-child td { border-bottom: 0; }
+		.table-wrap td:first-child { width: 22%; font-weight: 700; }
+		.table-wrap td p { margin: 0 0 6px; color: var(--ink); }
+		.table-wrap td p:last-child { margin-bottom: 0; }
+		.table-wrap ul { margin: 0; padding-left: 18px; }
+		.resource-panel code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+		.evidence-list { margin: 0; padding-left: 18px; }
+		.evidence-list li { margin: 4px 0; }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header class="site-header">
+		<div class="header-inner">
+			<p class="eyebrow">Week 7 · Session 2 · Score review</p>
+			<h1>Book Search API<br>Task Review</h1>
+			<p class="intro">Each task from the lecture, with what was required, what I completed, and a direct link to the evidence. Submitted by Yang Kaijing Charmine (202699477).</p>
+			<nav class="page-nav" aria-label="Course navigation">
+				<a href="../../index.html">Course home</a>
+				<a href="../index.html">Week 7 · Fetch API</a>
+			</nav>
+		</div>
+	</header>
+	<main id="main-content" tabindex="-1">
+
+		<section class="resource-panel project-panel" aria-labelledby="submission-title">
+			<h2 id="submission-title">Submitted work</h2>
+			<ul class="evidence-list">
+				<li>Live page: <a href="https://charmine24.github.io/web_programming_gachon2026/week7/week7_2/exercise_01_book_search_api.html" target="_blank" rel="noopener">exercise_01_book_search_api.html</a> (also in this repository: <a href="exercise_01_book_search_api.html">open locally</a>)</li>
+				<li>Source code: <a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html" target="_blank" rel="noopener">GitHub · week7/week7_2/exercise_01_book_search_api.html</a></li>
+				<li>Commit history: <a href="https://github.com/Charmine24/web_programming_gachon2026/commits/main/week7/week7_2/exercise_01_book_search_api.html" target="_blank" rel="noopener">first added 23 Oct 2026 (commit <code>73fcf33</code>, "Added week7_2")</a></li>
+				<li>Deployed separately in Week 10: <a href="https://charmine24.github.io/webpro-book-search/" target="_blank" rel="noopener">charmine24.github.io/webpro-book-search</a></li>
+			</ul>
+			<p>The code is commented with the same step numbers as the task list below, so each task can be matched to its section in the source.</p>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="tasks-title">
+			<h2 id="tasks-title">Task list and explanation</h2>
+			<div class="table-wrap"><table>
+				<tr><th>Task (from the lecture)</th><th>What was required</th><th>What I completed</th><th>Evidence</th></tr>
+				<tr>
+					<td>Step 1 · HTML Structure</td>
+					<td><p>Semantic HTML: header, form, results section.</p></td>
+					<td><p>A <code>&lt;header&gt;</code> with the title, a <code>&lt;main&gt;</code> containing the search <code>&lt;form&gt;</code> (text input marked <code>required</code> and a submit button), a status message, and a <code>&lt;section id="results"&gt;</code> with <code>aria-live="polite"</code> so screen readers announce new results.</p></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L209-L235" target="_blank" rel="noopener">Lines 209–235</a></td>
+				</tr>
+				<tr>
+					<td>Step 2 · CSS Layout &amp; Cards</td>
+					<td><p>CSS variables, Flexbox search bar, Grid card layout.</p></td>
+					<td><p>Colours and radius defined as CSS variables in <code>:root</code>; the search bar uses <code>display: flex</code> with the input set to <code>flex: 1</code>; results use <code>display: grid</code> with <code>repeat(auto-fill, minmax(180px, 1fr))</code> so the cards reflow on any screen; each book is a styled card with a 2:3 cover area; a media query adjusts small screens.</p></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L10-L203" target="_blank" rel="noopener">Lines 10–203</a> (variables L15–26, Flexbox L79–116, Grid L118–176)</td>
+				</tr>
+				<tr>
+					<td>Step 3 · JS DOM: Wire the Form</td>
+					<td><p><code>getElementById</code>, <code>addEventListener</code>, <code>preventDefault</code>.</p></td>
+					<td><p>The form, input, button, results and status elements are selected with <code>getElementById</code>. A <code>submit</code> listener calls <code>event.preventDefault()</code> so the page does not reload, trims the query, and ignores empty searches.</p></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L238-L278" target="_blank" rel="noopener">Lines 238–278</a></td>
+				</tr>
+				<tr>
+					<td>Step 4 · Fetch: Call the API</td>
+					<td><p><code>fetch()</code> → check <code>res.ok</code> → parse JSON.</p></td>
+					<td><p><code>searchBooks(query)</code> calls the Open Library search API with the query encoded by <code>encodeURIComponent</code> and a limit of 12, throws an error when <code>res.ok</code> is false, then parses the response with <code>res.json()</code> and returns the <code>docs</code> array. It is called with <code>await</code> inside <code>try / catch / finally</code>.</p></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L280-L295" target="_blank" rel="noopener">Lines 280–295</a></td>
+				</tr>
+				<tr>
+					<td>Step 5 · Render: Display Cards</td>
+					<td><p><code>createElement</code> → set content → <code>appendChild</code>.</p></td>
+					<td><p><code>renderBooks(books)</code> clears old results, then for each book creates an <code>&lt;article&gt;</code> card with <code>createElement</code>, sets the cover image (or a 📚 placeholder when <code>cover_i</code> is missing), title, first author (or "Unknown author") and first publish year with <code>textContent</code>, and adds them with <code>appendChild</code>. Cover images have alt text and <code>loading="lazy"</code>.</p></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L297-L347" target="_blank" rel="noopener">Lines 297–347</a></td>
+				</tr>
+				<tr>
+					<td>Step 6 · Bonus: Loading &amp; Errors</td>
+					<td><p>Skeleton cards, disabled button, empty-state message.</p></td>
+					<td><p>While searching, six skeleton cards are shown and the button is disabled with the text "Searching…". No results shows an empty-state message; a failed request shows an error message styled in the error colour. The <code>finally</code> block re-enables the button in every case.</p></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L349-L371" target="_blank" rel="noopener">Lines 349–371</a>, plus the loading logic at <a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L253-L277" target="_blank" rel="noopener">lines 253–277</a></td>
+				</tr>
+			</table></div>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="check-title">
+			<h2 id="check-title">How to check it quickly</h2>
+			<ol>
+				<li>Open the <a href="https://charmine24.github.io/web_programming_gachon2026/week7/week7_2/exercise_01_book_search_api.html" target="_blank" rel="noopener">live page</a> and search for a title such as <code>harry potter</code>: skeleton cards and a disabled "Searching…" button appear, then up to 12 book cards with cover, title, author and year.</li>
+				<li>Search for nonsense such as <code>zzzqqq</code>: the empty-state message appears.</li>
+				<li>Turn off the network and search again: the error message appears and the button is re-enabled.</li>
+			</ol>
+		</section>
+	</main>
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+</body>
+</html>
