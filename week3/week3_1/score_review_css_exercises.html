@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Week 3 Session 1 score review: the CSS exercise task list, what each task required, what was completed, and the evidence.">
+	<title>Score Review | Week 3 Session 1 · CSS Exercises</title>
+	<link rel="stylesheet" href="../../style.css">
+	<style>
+		.table-wrap { margin: 14px 0 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+		.table-wrap table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: .92rem; background: var(--panel); }
+		.table-wrap th, .table-wrap td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+		.table-wrap th { color: var(--accent-dark); background: #fff6fa; font: 700 .76rem "Trebuchet MS", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+		.table-wrap tr:last-child td { border-bottom: 0; }
+		.table-wrap td:first-child { width: 19%; font-weight: 700; }
+		.table-wrap td:last-child { width: 14%; white-space: nowrap; }
+		.table-wrap td p { margin: 0 0 6px; color: var(--ink); }
+		.table-wrap td p:last-child { margin-bottom: 0; }
+		.resource-panel code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+		.evidence-list { margin: 0; padding-left: 18px; }
+		.evidence-list li { margin: 4px 0; }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header class="site-header">
+		<div class="header-inner">
+			<p class="eyebrow">Week 3 · Session 1 · Score review</p>
+			<h1>CSS Exercises<br>Task Review</h1>
+			<p class="intro">Each exercise from the lecture, with what was required, what I completed, and a direct link to the page and its source. Submitted by Yang Kaijing Charmine (202699477).</p>
+			<nav class="page-nav" aria-label="Course navigation">
+				<a href="../../index.html">Course home</a>
+				<a href="../index.html">Week 3 · CSS</a>
+			</nav>
+		</div>
+	</header>
+	<main id="main-content" tabindex="-1">
+
+		<section class="resource-panel project-panel" aria-labelledby="submission-title">
+			<h2 id="submission-title">Submitted work</h2>
+			<ul class="evidence-list">
+				<li>All Week 3 Session 1 files: <a href="https://github.com/Charmine24/web_programming_gachon2026/tree/main/week3/week3_1" target="_blank" rel="noopener">GitHub · week3/week3_1</a> (8 exercises and 25 topic files)</li>
+				<li>Week 3 page: <a href="https://charmine24.github.io/web_programming_gachon2026/week3/index.html" target="_blank" rel="noopener">charmine24.github.io/web_programming_gachon2026/week3</a></li>
+				<li>First committed on 17 September 2026 (commit <a href="https://github.com/Charmine24/web_programming_gachon2026/commit/646d580" target="_blank" rel="noopener"><code>646d580</code></a>, "Added week 3 Monday class html files"). The CSS answers have not changed since; later commits only moved folders and added a Back button.</li>
+			</ul>
+			<p>Each exercise still contains the lecture's original <code>TODO</code> comments, with my CSS written directly under each one, so every requirement can be matched to its answer in the source.</p>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="tasks-title">
+			<h2 id="tasks-title">Task list and explanation</h2>
+			<div class="table-wrap"><table>
+				<tr><th>Task (from the lecture)</th><th>What was required</th><th>What I completed</th><th>Evidence</th></tr>
+				<tr>
+					<td>Exercise 1 · Style Your First Heading</td>
+					<td><p>Style the <code>h1</code>: green, centred, 2.5rem. Style the <code>p</code>: grey text, 1.1rem.</p></td>
+					<td><p><code>h1 { color: green; text-align: center; font-size: 2.5rem; }</code> and <code>p { color: grey; font-size: 1.1rem; }</code>.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_01_style_your_first_heading.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_01_style_your_first_heading.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+				<tr>
+					<td>Exercise 2 · Three Ways: Spot the Difference</td>
+					<td><p>Internal CSS: change the <code>h2</code> colour to <code>#0369a1</code> and add a <code>body</code> font-family rule. Inline CSS: change the paragraph from red to purple <code>#7c3aed</code>.</p></td>
+					<td><p>Internal <code>h2 { color: #0369a1; }</code> and <code>body { font-family: sans-serif; }</code>; the inline style changed to <code>style="color: #7c3aed;"</code>. The third paragraph shows that unstyled text inherits the body font from the internal stylesheet.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_02_three_ways_spot_the_difference.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_02_three_ways_spot_the_difference.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+				<tr>
+					<td>Exercise 3 · Colour Palette Card</td>
+					<td><p>Give <code>.palette</code> padding and a light background. Make each <code>.swatch</code> 100px × 100px with an 8px radius, centre its text with Flexbox, and add colour classes <code>.c1</code>–<code>.c5</code> using #EF4444, #F59E0B, #10B981, #3B82F6 and #8B5CF6.</p></td>
+					<td><p><code>.palette</code> has <code>padding: 20px</code> and <code>background: #f3f4f6</code>. <code>.swatch</code> is 100 × 100px with <code>border-radius: 8px</code> and <code>display: flex; align-items: center; justify-content: center</code>. Five classes <code>.c1</code>–<code>.c5</code> set the five required colours, and each swatch shows its hex code.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_03_color_palette_card.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_03_color_palette_card.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+				<tr>
+					<td>Exercise 4 · Box Model Explorer</td>
+					<td><p>Margin box: add <code>text-align: center</code> and a <code>max-width</code>. Border box: background #6b7280, padding 20px. Padding box: background #bfdbfe, padding 24px. Content box: background #ddd6fe, padding 20px.</p></td>
+					<td><p>All four layers styled exactly as listed, with <code>max-width: 400px</code> on the margin box, so the nested boxes show margin → border → padding → content, each labelled.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_04_box_model_explorer.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_04_box_model_explorer.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+				<tr>
+					<td>Exercise 5 · Fix the Broken CSS</td>
+					<td><p>Find and fix the errors in the given stylesheet, including the wrong property name and the broken comment, so every rule applies.</p></td>
+					<td><p>Fixed the errors flagged in the starter code (marked by its "wrong property name" and "broken comment" hints): the paragraph uses the correct <code>color</code> property and the comment is properly closed. The page now shows the light-green background, the centred green 2rem heading, the paragraph colour and line height, and the highlighted span.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_05_fix_the_broken_css.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_05_fix_the_broken_css.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+				<tr>
+					<td>Exercise 6 · Flexbox Navigation Bar</td>
+					<td><p><code>nav</code>: dark background, <code>display: flex</code>, padding. <code>.logo</code>: white, bold, no decoration. <code>.nav-links</code>: <code>display: flex</code> with a gap. Links: white, no underline. Hover: emerald #10B981.</p></td>
+					<td><p><code>nav</code> uses <code>#111827</code>, <code>display: flex</code> and <code>padding: 1rem</code>; <code>.logo</code> is white, bold, undecorated; <code>.nav-links</code> is a flex row with <code>gap: 1rem</code>; links are white with no underline and turn <code>#10B981</code> on hover.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_06_flexbox_navigation_bar.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_06_flexbox_navigation_bar.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+				<tr>
+					<td>Exercise 7 · Profile Card with CSS</td>
+					<td><p>Write all the CSS for the card: <code>body</code>, <code>.card</code>, <code>.avatar</code>, <code>.name</code>, <code>.role</code>, <code>hr</code>, <code>.skills</code> and <code>.badge</code>.</p></td>
+					<td><p>Every listed selector is styled: the page centres the card with Flexbox; the card has a white background, rounded corners and a shadow; the avatar is a green circle with initials; the name, role and divider are styled; the skills row is a wrapping flex container of pill-shaped badges.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_07_profile_card_with_css.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_07_profile_card_with_css.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+				<tr>
+					<td>Exercise 8 · Full Style Sheet from Scratch</td>
+					<td><p>Write a complete stylesheet in six parts: 1. reset; 2. base styles (body, a, h1–h3, p); 3. navigation; 4. hero section with a button; 5. skills grid; 6. footer.</p></td>
+					<td><p>All six parts are written and labelled with matching comments: a box-sizing reset, base typography, a flex navigation bar, a hero section with a <code>.btn</code> link, a skills section of cards laid out with wrapping Flexbox (<code>flex-wrap: wrap</code> and a gap), and a footer with links.</p></td>
+					<td><a href="https://charmine24.github.io/web_programming_gachon2026/week3/week3_1/exercise_08_full_style_sheet_from_scratch.html" target="_blank" rel="noopener">Live page</a><br><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week3/week3_1/exercise_08_full_style_sheet_from_scratch.html" target="_blank" rel="noopener">Source</a></td>
+				</tr>
+			</table></div>
+		</section>
+
+		<section class="resource-panel project-panel" aria-labelledby="display-title">
+			<h2 id="display-title">Note on how the pages displayed</h2>
+			<p>On 25 October 2026 I added a shared course stylesheet to every page to give them a consistent Back button. Because it loaded after each exercise's own CSS, it overrode some of the exercise styles when the pages were viewed online: the heading size in Exercise 1, the body font in Exercises 2, 4, 5, 6 and 7, and the page background in Exercises 5 and 7. My exercise CSS itself was not changed.</p>
+			<p>This has now been fixed: the Week 3 pages load only the Back button's own style, so each page displays exactly as its exercise CSS specifies.</p>
+		</section>
+	</main>
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+</body>
+</html>

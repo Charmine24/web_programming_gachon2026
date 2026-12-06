@@ -56,7 +56,7 @@
 					<td>Step 1 · HTML Structure</td>
 					<td><p>Semantic HTML: header, form, results section.</p></td>
 					<td><p>A <code>&lt;header&gt;</code> with the title, a <code>&lt;main&gt;</code> containing the search <code>&lt;form&gt;</code> (text input marked <code>required</code> and a submit button), a status message, and a <code>&lt;section id="results"&gt;</code> with <code>aria-live="polite"</code> so screen readers announce new results.</p></td>
-					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L209-L235" target="_blank" rel="noopener">Lines 209–235</a></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L214-L240" target="_blank" rel="noopener">Lines 214–240</a></td>
 				</tr>
 				<tr>
 					<td>Step 2 · CSS Layout &amp; Cards</td>
@@ -68,25 +68,25 @@
 					<td>Step 3 · JS DOM: Wire the Form</td>
 					<td><p><code>getElementById</code>, <code>addEventListener</code>, <code>preventDefault</code>.</p></td>
 					<td><p>The form, input, button, results and status elements are selected with <code>getElementById</code>. A <code>submit</code> listener calls <code>event.preventDefault()</code> so the page does not reload, trims the query, and ignores empty searches.</p></td>
-					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L238-L278" target="_blank" rel="noopener">Lines 238–278</a></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L243-L283" target="_blank" rel="noopener">Lines 243–283</a></td>
 				</tr>
 				<tr>
 					<td>Step 4 · Fetch: Call the API</td>
 					<td><p><code>fetch()</code> → check <code>res.ok</code> → parse JSON.</p></td>
 					<td><p><code>searchBooks(query)</code> calls the Open Library search API with the query encoded by <code>encodeURIComponent</code> and a limit of 12, throws an error when <code>res.ok</code> is false, then parses the response with <code>res.json()</code> and returns the <code>docs</code> array. It is called with <code>await</code> inside <code>try / catch / finally</code>.</p></td>
-					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L280-L295" target="_blank" rel="noopener">Lines 280–295</a></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L285-L300" target="_blank" rel="noopener">Lines 285–300</a></td>
 				</tr>
 				<tr>
 					<td>Step 5 · Render: Display Cards</td>
 					<td><p><code>createElement</code> → set content → <code>appendChild</code>.</p></td>
 					<td><p><code>renderBooks(books)</code> clears old results, then for each book creates an <code>&lt;article&gt;</code> card with <code>createElement</code>, sets the cover image (or a 📚 placeholder when <code>cover_i</code> is missing), title, first author (or "Unknown author") and first publish year with <code>textContent</code>, and adds them with <code>appendChild</code>. Cover images have alt text and <code>loading="lazy"</code>.</p></td>
-					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L297-L347" target="_blank" rel="noopener">Lines 297–347</a></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L302-L352" target="_blank" rel="noopener">Lines 302–352</a></td>
 				</tr>
 				<tr>
 					<td>Step 6 · Bonus: Loading &amp; Errors</td>
 					<td><p>Skeleton cards, disabled button, empty-state message.</p></td>
 					<td><p>While searching, six skeleton cards are shown and the button is disabled with the text "Searching…". No results shows an empty-state message; a failed request shows an error message styled in the error colour. The <code>finally</code> block re-enables the button in every case.</p></td>
-					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L349-L371" target="_blank" rel="noopener">Lines 349–371</a>, plus the loading logic at <a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L253-L277" target="_blank" rel="noopener">lines 253–277</a></td>
+					<td><a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L354-L376" target="_blank" rel="noopener">Lines 354–376</a>, plus the loading logic at <a href="https://github.com/Charmine24/web_programming_gachon2026/blob/main/week7/week7_2/exercise_01_book_search_api.html#L258-L282" target="_blank" rel="noopener">lines 258–282</a></td>
 				</tr>
 			</table></div>
 		</section>
@@ -98,6 +98,11 @@
 				<li>Search for nonsense such as <code>zzzqqq</code>: the empty-state message appears.</li>
 				<li>Turn off the network and search again: the error message appears and the button is re-enabled.</li>
 			</ol>
+		</section>
+		<section class="resource-panel project-panel" aria-labelledby="display-title">
+			<h2 id="display-title">Note on how the page displayed</h2>
+			<p>On 25 October 2026 I added a shared course stylesheet to every page to give them a consistent Back button. Because it loaded after the Book Search page's own CSS, it overrode some of its styles when viewed online, such as the Quicksand body font, the page background and the header size. The page's HTML, CSS and JavaScript for the tasks above were not changed.</p>
+			<p>This has now been fixed: the page loads only the Back button's own style, so it displays exactly as its CSS specifies.</p>
 		</section>
 	</main>
 	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
