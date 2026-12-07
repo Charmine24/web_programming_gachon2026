@@ -110,7 +110,7 @@ const secret = process.env.SECRET_KEY;
 console.log('PORT:', port);
 console.log('DB_URL:', db || '(not set: did you create .env?)');
 // Never print a real secret: show only that it exists
-console.log('SECRET_KEY:', secret ? `set (${secret.length} characters, hidden)` : '(not set)');</code></pre><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+console.log('SECRET_KEY:', secret ? `set (${secret.length} characters, hidden)` : '(not set)');</code></pre><p class="verified">✔ Terminal output from running the files in this folder with Node.js (on Linux). Re-checked on 7 Dec 2026 with Node.js v26 on Windows: the same output, apart from Windows paths using <code>\</code> instead of <code>/</code>.</p>
   <div class="terminal"><div class="cmd">$ node config.js          # before creating .env</div><pre>PORT: 3000
 DB_URL: (not set: did you create .env?)
 SECRET_KEY: (not set)</pre></div>

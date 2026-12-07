@@ -153,7 +153,7 @@ Promise.resolve().then(() =&gt; log('C'));          // 3. promise microtask
 process.nextTick(() =&gt; log('D'));                // 2. nextTick queue
 console.log('E');                                // 1. synchronous
 
-// Expected: A E D C B</code></pre><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+// Expected: A E D C B</code></pre><p class="verified">✔ Terminal output from running the files in this folder with Node.js (on Linux). Re-checked on 7 Dec 2026 with Node.js v26 on Windows: the same output, apart from Windows paths using <code>\</code> instead of <code>/</code>.</p>
   <div class="terminal"><div class="cmd">$ node event-loop.js</div><pre>A
 E
 D

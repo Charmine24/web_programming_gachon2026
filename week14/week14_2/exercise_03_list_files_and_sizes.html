@@ -136,7 +136,7 @@ async function listFiles(dir) {
 listFiles(process.argv[2] || '.').catch((err) =&gt; {
   console.error(`Could not list "${process.argv[2] || '.'}": ${err.message}`);
   process.exitCode = 1;
-});</code></pre><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+});</code></pre><p class="verified">✔ Terminal output from running the files in this folder with Node.js (on Linux). Re-checked on 7 Dec 2026 with Node.js v26 on Windows: the same output, apart from Windows paths using <code>\</code> instead of <code>/</code>.</p>
   <div class="terminal"><div class="cmd">$ node list-files.js</div><pre>Files in ~/week14_2/exercise_03_list_files_and_sizes:
 
 list-files.js: 985 bytes

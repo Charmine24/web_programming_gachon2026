@@ -123,7 +123,7 @@ app.use(express.json());
 app.get('/api/hello', (req, res) =&gt; res.json({ message: 'Hello' }));
 app.post('/api/echo', (req, res) =&gt; res.json({ you_sent: req.body }));
 
-app.listen(3002, () =&gt; console.log('Express version on http://localhost:3002'));</code></pre><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
+app.listen(3002, () =&gt; console.log('Express version on http://localhost:3002'));</code></pre><p class="verified">✔ Terminal output from running the files in this folder with Node.js (on Linux). Re-checked on 7 Dec 2026 with Node.js v26 on Windows: the same output, apart from Windows paths using <code>\</code> instead of <code>/</code>.</p>
   <div class="terminal"><div class="cmd">$ curl localhost:PORT/api/hello  and  curl -X POST ... /api/echo   (both servers)</div><pre>--- port 3001 ---
 {"message":"Hello"}
 {"you_sent":{"name":"Kim"}}
