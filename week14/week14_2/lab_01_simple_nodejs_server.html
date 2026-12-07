@@ -6,74 +6,67 @@
   <title>Lab 1 | Build a Simple Node.js Server</title>
   <style>
     * { box-sizing: border-box; }
-    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    body { max-width: 1040px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
     h1 { margin: 0 0 .25rem; }
-    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    h2 { margin: 1.8rem 0 .5rem; font-size: 1.2rem; }
     .lead { color: #4b5563; margin-top: 0; }
-    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
-    .panel > :first-child { margin-top: 0; }
-    .panel > :last-child { margin-bottom: 0; }
     pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
     code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
-    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; overflow-wrap: anywhere; }
     .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
     .tip { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #16a34a; border-radius: 0 8px 8px 0; background: #f0fdf4; }
-    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
-    button:hover, button:focus-visible { background: #17809a; }
-    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
-    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
-    button:disabled { cursor: not-allowed; opacity: .55; }
-    input, select { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
-    label { margin-right: .6rem; }
     table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem; background: #fff; }
     th, td { padding: .45rem .6rem; border: 1px solid #e2e5ee; text-align: left; vertical-align: top; }
     th { background: #f3f4f8; }
-    .error { color: #b42318; font-weight: 600; }
-    .muted { color: #6b7280; }
-    .ok { color: #15803d; font-weight: 600; }
-    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
-    .log-head h2 { margin: 0; font-size: 1rem; }
-    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
-    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    .requirements { padding-left: 1.2rem; }
     .requirements li { margin: .3rem 0; }
-    .done { color: #17809a; font-size: .9rem; font-weight: 600; }
-    /* Router demo frame */
-    .frame { margin: 1rem 0; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(31, 41, 55, .06); }
-    .address-bar { display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem; border-bottom: 1px solid #e2e5ee; background: #f3f4f8; font: .82rem/1.4 ui-monospace, Consolas, monospace; }
-    .address-bar .dots { color: #cbd5e1; letter-spacing: 2px; }
-    .address-bar .url { flex: 1; padding: .15rem .6rem; border-radius: 999px; color: #374151; background: #fff; overflow-wrap: anywhere; }
-    .app-nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #eef0f5; }
-    .app-nav .brand { margin-right: auto; font-weight: 700; }
-    .nav-link { padding: .3rem .7rem; border-radius: 999px; color: #374151; text-decoration: none; }
-    .nav-link:hover, .nav-link:focus-visible { background: #eef6f9; }
-    .nav-link.active { color: #fff; background: #1f9fbf; }
-    .app-main { padding: 1rem 1.1rem; }
-    .app-main > :first-child { margin-top: 0; }
-    .app-footer { padding: .6rem 1rem; border-top: 1px solid #eef0f5; color: #6b7280; font-size: .85rem; }
-    .grid-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: .8rem 0 0; padding: 0; list-style: none; }
-    .card { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
-    .card h3 { margin: 0; font-size: 1.05rem; }
-    .card p { margin: 0; }
-    .tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .5rem; border-radius: 999px; color: #17809a; background: #e6f6fa; font-size: .78rem; font-weight: 600; }
-    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .check-btn { padding: .42rem .9rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    .check-btn:hover, .check-btn:focus-visible { background: #17809a; }
+    .pass { color: #15803d; font-weight: 700; }
+    .fail { color: #b42318; font-weight: 700; }
+    .muted { color: #6b7280; }
     footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
-    h3.file { overflow-wrap: anywhere; margin: 1rem 0 -.2rem; font: 600 .82rem/1.4 ui-monospace, Consolas, monospace; color: #17809a; }
-    .terminal { margin: .5rem 0 1rem; border-radius: 8px; overflow: hidden; background: #0f172a; }
-    .terminal .cmd { white-space: pre-wrap; padding: .45rem .8rem; color: #93c5fd; background: #1e293b; font: .8rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
-    .terminal pre { margin: 0; border-radius: 0; color: #a7f3d0; background: #0f172a; }
-    .verified { color: #15803d; font-size: .8rem; font-weight: 600; }
-    .grid2 { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .grid2 > div { padding: .8rem 1rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
-    .grid2 h3 { margin: 0 0 .4rem; font-size: 1rem; }
-    .grid2 ul { margin: 0; padding-left: 1.1rem; }
-    .layers { display: grid; gap: .35rem; margin: .6rem 0 1rem; }
-    .layers div { padding: .5rem .8rem; border-radius: 8px; color: #fff; }
-    .layers small { display: block; opacity: .9; }
-    .run-hint { margin: .3rem 0 .8rem; color: #4b5563; font-size: .9rem; }
-    :not(pre) > code { overflow-wrap: anywhere; }
-    input, select { max-width: 100%; }
-    td pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+    /* ---- Simulated Node.js editor (NodeIDE) ---- */
+    .ide { margin: 1rem 0 1.4rem; overflow: hidden; border: 1px solid #d6dbe7; border-radius: 12px; background: #0f172a; box-shadow: 0 6px 18px rgba(31, 41, 55, .08); }
+    .ide button { margin: 0; }
+    .ide-bar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .55rem .7rem; background: #f3f4f8; border-bottom: 1px solid #d6dbe7; }
+    .ide-run { padding: .38rem .9rem; border: 1px solid #15803d; border-radius: 6px; color: #fff; background: #16a34a; font: 600 .88rem system-ui, sans-serif; cursor: pointer; }
+    .ide-run:hover, .ide-run:focus-visible { background: #15803d; }
+    .ide-btn { padding: .38rem .75rem; border: 1px solid #cbd5e1; border-radius: 6px; color: #1f2937; background: #fff; font: .85rem system-ui, sans-serif; cursor: pointer; }
+    .ide-btn:hover, .ide-btn:focus-visible { background: #eef2f7; }
+    .ide-cmd { padding: .2rem .5rem; border-radius: 6px; color: #334155; background: #e2e8f0; font: .8rem ui-monospace, Consolas, monospace; }
+    .ide-args { width: 13rem; padding: .3rem .5rem; font: .8rem ui-monospace, Consolas, monospace; }
+    .ide-status { margin-left: auto; padding: .15rem .65rem; border-radius: 999px; color: #475569; background: #e2e8f0; font: 600 .75rem system-ui, sans-serif; }
+    .ide-status.ok { color: #fff; background: #16a34a; }
+    .ide-status.bad { color: #fff; background: #dc2626; }
+    .ide-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .ide-left, .ide-right { display: flex; min-width: 0; flex-direction: column; }
+    .ide-left { border-right: 1px solid #1e293b; }
+    .ide-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: .3rem .3rem 0; background: #0b1220; }
+    .ide-tab { padding: .3rem .75rem; border: 0; border-radius: 6px 6px 0 0; color: #94a3b8; background: #16213a; font: .78rem ui-monospace, Consolas, monospace; cursor: pointer; }
+    .ide-tab.on { color: #fff; background: #1e293b; }
+    .ide-editor { flex: 1; width: 100%; min-height: 360px; margin: 0; padding: .7rem .8rem; border: 0; border-radius: 0; color: #e2e8f0; background: #1e293b; font: .78rem/1.55 ui-monospace, Consolas, monospace; tab-size: 2; white-space: pre; resize: vertical; outline-offset: -2px; }
+    .ide-pane { display: flex; flex: 1; flex-direction: column; min-height: 360px; background: #1e293b; }
+    .ide-pane[hidden] { display: none; }
+    .ide-console { flex: 1; max-height: 420px; padding: .6rem .8rem; overflow: auto; color: #a7f3d0; font: .78rem/1.5 ui-monospace, Consolas, "Malgun Gothic", monospace; white-space: pre; }
+    .ide-console:empty::before { content: 'Console output appears here. Press ▶ Run (or Ctrl+Enter in the editor).'; color: #64748b; white-space: normal; }
+    .ide-line.err { color: #fca5a5; }
+    .ide-line.sys { color: #94a3b8; font-style: italic; }
+    .ide-files { display: flex; flex-direction: column; gap: 3px; padding: .5rem; }
+    .ide-file { display: flex; justify-content: space-between; padding: .3rem .6rem; border: 0; border-radius: 6px; color: #e2e8f0; background: #16213a; font: .78rem ui-monospace, Consolas, monospace; text-align: left; cursor: pointer; }
+    .ide-file:hover, .ide-file:focus-visible { background: #24324f; }
+    .ide-size { color: #94a3b8; }
+    .ide-fileview { flex: 1; max-height: 260px; margin: 0; padding: .6rem .8rem; overflow: auto; border-radius: 0; color: #a7f3d0; background: #0f172a; font-size: .76rem; }
+    .ide-fileview:empty::before { content: 'Click a file to see what is on the disk.'; color: #64748b; }
+    .ide-req { padding: .7rem .8rem; background: #f8fafc; border-top: 1px solid #d6dbe7; }
+    .ide-req-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .5rem; }
+    .ide-method { padding: .3rem .4rem; font: .82rem ui-monospace, Consolas, monospace; }
+    .ide-host { color: #64748b; font: .82rem ui-monospace, Consolas, monospace; }
+    .ide-url { flex: 1; min-width: 8rem; padding: .3rem .5rem; font: .82rem ui-monospace, Consolas, monospace; }
+    .ide-response { min-height: 4rem; margin: 0; padding: .6rem .8rem; border-left: 4px solid #94a3b8; border-radius: 0 8px 8px 0; color: #e2e8f0; background: #0f172a; font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ide-response.good { border-left-color: #22c55e; }
+    .ide-response.bad { border-left-color: #ef4444; }
   </style>
   <style>
     /* Back button: same look as .back-button in style.css */
@@ -85,167 +78,620 @@
 <body>
   <button class="back-button" type="button" onclick="history.back()">Back</button>
   <h1>Lab · Build a Simple Node.js Server</h1>
-  <p class="lead">An HTTP server with the built-in http module: three routes, a start script, PORT from .env, and the bonus /data route that reads a JSON file.</p>
+  <p class="lead">An HTTP server with the built-in <code>http</code> module: <code>GET /</code>, <code>GET /time</code>, a 404 for everything else, a <code>start</code> script, <code>PORT</code> from <code>.env</code>, and the bonus <code>GET /data</code> that reads a JSON file with <code>fs</code>.</p>
 
-  <ul class="requirements">
-    <li>✅ 1. Create a folder: <code>mkdir node-lab &amp;&amp; cd node-lab</code> (here: <code>lab_01_simple_nodejs_server/</code>)</li>
-    <li>✅ 2. <code>npm init -y</code> → creates <code>package.json</code></li>
-    <li>✅ 3. Create <code>server.js</code> using the <code>http</code> module</li>
-    <li>✅ 4. Routes: <code>GET /</code> → "Welcome", <code>GET /time</code> → current time, 404 for others</li>
-    <li>✅ 5. A <code>"start"</code> script: <code>"node server.js"</code></li>
-    <li>✅ 6. Install dotenv and read <code>PORT</code> from <code>.env</code></li>
-    <li>✅ ★ Bonus: read a JSON file with <code>fs</code> and return it at <code>GET /data</code></li>
+  <h2>The lab steps (from the lecture)</h2>
+  <ol class="requirements">
+    <li>Create a folder: <code>mkdir node-lab &amp;&amp; cd node-lab</code> → here: <code>lab_01_simple_nodejs_server/</code></li>
+    <li><code>npm init -y</code> → creates <code>package.json</code> (see the <code>package.json</code> tab below)</li>
+    <li>Create <code>server.js</code> using the <code>http</code> module</li>
+    <li>Routes: <code>GET /</code> → "Welcome", <code>GET /time</code> → current time, 404 for others</li>
+    <li>Add a <code>"start"</code> script: <code>"node server.js"</code></li>
+    <li>Install dotenv, read <code>PORT</code> from <code>.env</code></li>
+    <li>★ Bonus: read a JSON file with <code>fs</code> and return it at <code>GET /data</code></li>
+  </ol>
+
+  <h2>Run the server here</h2>
+  <p>These are the real files from <a href="https://github.com/Charmine24/web_programming_gachon2026/tree/main/week14/week14_2/lab_01_simple_nodejs_server" target="_blank" rel="noopener"><code>lab_01_simple_nodejs_server/</code></a>. Press <strong>▶ Run</strong> to start <code>server.js</code>, then send requests with the buttons. Every response below is produced by the code in the editor, so you can change it and run it again.</p>
+  <p class="note">The page runs a small <strong>simulated Node.js</strong> in your browser (built-in <code>http</code>, <code>fs</code>, <code>path</code> and <code>dotenv</code> on a virtual disk), because a GitHub Pages site cannot start a real server. On your own computer the same files run with real Node.js: see <a href="#run-locally">Run it on your computer</a>.</p>
+  <div id="lab"></div>
+
+  <h2>Check every route</h2>
+  <p>Starts the server from the files above and sends the four requests the lab asks for.</p>
+  <p><button type="button" class="check-btn" id="check">Run the route checks</button></p>
+  <table>
+    <thead><tr><th>Request</th><th>Expected</th><th>Got</th><th>Result</th></tr></thead>
+    <tbody id="checks">
+      <tr><td><code>GET /</code></td><td>200, body <code>Welcome</code></td><td class="muted">not run yet</td><td></td></tr>
+      <tr><td><code>GET /time</code></td><td>200, JSON with the current time (ISO)</td><td class="muted">not run yet</td><td></td></tr>
+      <tr><td><code>GET /data</code> (bonus)</td><td>200, the contents of <code>data.json</code></td><td class="muted">not run yet</td><td></td></tr>
+      <tr><td><code>GET /other</code></td><td>404, <code>Not Found</code></td><td class="muted">not run yet</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Things to try</h2>
+  <ul>
+    <li><strong>PORT from .env:</strong> change <code>PORT=3000</code> to <code>PORT=4000</code> in the <code>.env</code> tab and run again. The console and the requests now use port 4000.</li>
+    <li><strong>Bonus file read:</strong> edit <code>data.json</code>, run again and send <code>GET /data</code>. Break the JSON (delete a <code>}</code>) and <code>/data</code> answers <code>500</code>, while <code>/</code> still works: one bad request does not crash the server.</li>
+    <li><strong>The crash from the lecture:</strong> add <code>res.writeHead(200);</code> before <code>sendText(res, 404, 'Not Found');</code> and send <code>GET /other</code>: the second <code>writeHead</code> throws <code>ERR_HTTP_HEADERS_SENT</code>. The try/catch logs it and the server keeps running, but that request never gets an answer. Remove the try/catch as well and the whole server crashes, as in the lecture.</li>
+    <li><strong>Query strings:</strong> <code>GET /time?format=iso</code> still matches <code>/time</code>, because the route uses <code>new URL(req.url, …).pathname</code>.</li>
   </ul>
 
-  <h2>Run it</h2>
-  <pre><code>cd lab_01_simple_nodejs_server
-npm install                  # installs dotenv
+  <h2 id="run-locally">Run it on your computer</h2>
+  <pre><code>cd week14/week14_2/lab_01_simple_nodejs_server
+npm install                  # installs dotenv (node_modules/ is in .gitignore)
 cp .env.example .env         # Windows: copy .env.example .env
-npm start                    # or: npm run dev (restarts on save)</code></pre>
-  <p>Then open <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a>, <a href="http://localhost:3000/time" target="_blank" rel="noopener">/time</a> and <a href="http://localhost:3000/data" target="_blank" rel="noopener">/data</a>.</p>
-
-  <h3 class="file">📄 lab_01_simple_nodejs_server/package.json</h3>
-  <pre><code>{
-  "name": "node-lab",
-  "version": "1.0.0",
-  "description": "Week 14 lab: a simple HTTP server with the built-in http module",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
-  },
-  "author": "Yang Kaijing Charmine (202699477)",
-  "dependencies": {
-    "dotenv": "^16.4.5"
-  }
-}</code></pre>
-  <h3 class="file">📄 lab_01_simple_nodejs_server/.env.example</h3>
-  <pre><code># Copy to .env (never commit .env)
-PORT=3000</code></pre>
-  <h3 class="file">📄 lab_01_simple_nodejs_server/.gitignore</h3>
-  <pre><code>node_modules/
-.env</code></pre>
-  <h3 class="file">📄 lab_01_simple_nodejs_server/data.json</h3>
-  <pre><code>{
-  "course": "Web Programming (K0126_002)",
-  "week": 14,
-  "student": { "name": "Yang Kaijing Charmine", "id": "202699477" },
-  "topics": ["Node.js runtime", "CommonJS and ES Modules", "Event loop", "fs, path, http", "npm and package.json", "dotenv"]
-}</code></pre>
-  <h3 class="file">📄 lab_01_simple_nodejs_server/server.js</h3>
-  <pre><code>// server.js: Week 14 lab (Yang Kaijing Charmine, 202699477)
-// Setup: npm install, copy .env.example to .env, then: npm start
-require('dotenv').config({ quiet: true }); // 6. read PORT from .env (load it first)
-
-const http = require('http');
-const fsp = require('fs/promises');
-const path = require('path');
-
-const PORT = Number(process.env.PORT) || 3000;
-const DATA_FILE = path.join(__dirname, 'data.json');
-
-// Small helpers so every branch sets its status exactly once
-function sendText(res, status, text) {
-  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end(text);
-}
-function sendJson(res, status, body) {
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify(body, null, 2));
-}
-
-const server = http.createServer(async (req, res) =&gt; {
-  // Ignore any ?query string when matching routes
-  const { pathname } = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  console.log(new Date().toISOString(), req.method, req.url);
-
-  try {
-    if (req.method === 'GET' &amp;&amp; pathname === '/') {
-      sendText(res, 200, 'Welcome');
-    } else if (req.method === 'GET' &amp;&amp; pathname === '/time') {
-      sendJson(res, 200, { time: new Date().toISOString() });
-    } else if (req.method === 'GET' &amp;&amp; pathname === '/data') {
-      // Bonus: read a JSON file with fs and return it
-      const data = JSON.parse(await fsp.readFile(DATA_FILE, 'utf8'));
-      sendJson(res, 200, data);
-    } else {
-      sendText(res, 404, 'Not Found');
-    }
-  } catch (err) {
-    // A failed read must not crash the whole server
-    console.error('Error:', err.message);
-    if (!res.headersSent) sendJson(res, 500, { error: 'Internal Server Error' });
-  }
-});
-
-server.listen(PORT, () =&gt; {
-  console.log(`Server running at http://localhost:${PORT}`);
-  console.log('Try: /  /time  /data  /anything-else');
-});</code></pre>
-
-  <h2>Result</h2><p class="verified">✔ Real output: every terminal box on this page was produced by running the code with Node.js v22.</p>
-  <div class="terminal"><div class="cmd">$ npm start   (then, in a second terminal: curl -i ...)</div><pre>$ curl -i localhost:3000/
-HTTP/1.1 200 OK
-Content-Type: text/plain; charset=utf-8
-
-Welcome
-
-
-$ curl -i localhost:3000/time
-HTTP/1.1 200 OK
-Content-Type: application/json; charset=utf-8
-
-{
-  "time": "2026-12-06T02:34:56.153Z"
-}
-
-
-$ curl -i localhost:3000/data
-HTTP/1.1 200 OK
-Content-Type: application/json; charset=utf-8
-
-{
-  "course": "Web Programming (K0126_002)",
-  "week": 14,
-  "student": {
-    "name": "Yang Kaijing Charmine",
-    "id": "202699477"
-  },
-  "topics": [
-    "Node.js runtime",
-    "CommonJS and ES Modules",
-    "Event loop",
-    "fs, path, http",
-    "npm and package.json",
-    "dotenv"
-  ]
-}
-
-
-$ curl -i localhost:3000/other
-HTTP/1.1 404 Not Found
-Content-Type: text/plain; charset=utf-8
-
-Not Found</pre></div>
-  <table>
-    <tr><th>Request</th><th>Status</th><th>Body</th></tr>
-    <tr><td><code>GET /</code></td><td>200</td><td><code>Welcome</code></td></tr>
-    <tr><td><code>GET /time</code></td><td>200</td><td><code>{ "time": "…ISO date…" }</code></td></tr>
-    <tr><td><code>GET /data</code> (bonus)</td><td>200</td><td>The contents of <code>data.json</code></td></tr>
-    <tr><td>Anything else</td><td>404</td><td><code>Not Found</code></td></tr>
-  </table>
+npm start                    # Server running at http://localhost:3000</code></pre>
+  <p>Then open <code>http://localhost:3000/</code>, <code>/time</code>, <code>/data</code> and any other path, or use <code>curl -i http://localhost:3000/time</code>.</p>
 
   <h2>Design choices</h2>
   <ul>
-    <li><strong>Status set once per branch</strong> through <code>sendText</code> / <code>sendJson</code>, so the <code>ERR_HTTP_HEADERS_SENT</code> crash from Topic 8 cannot happen.</li>
+    <li><strong>Status set once per branch</strong> through <code>sendText</code> / <code>sendJson</code>, so the <code>ERR_HTTP_HEADERS_SENT</code> crash from the lecture cannot happen.</li>
     <li><strong>try/catch around the handler:</strong> if <code>data.json</code> is missing or broken, that one request gets a 500 and the server keeps running.</li>
     <li><strong><code>new URL(req.url, …)</code></strong> so <code>/time?x=1</code> still matches <code>/time</code>.</li>
-    <li><strong><code>path.join(__dirname, 'data.json')</code></strong> so the file is found whatever folder you start the server from.</li>
-    <li><strong>dotenv loaded on the first line</strong>, and <code>.env</code> is in <code>.gitignore</code>; <code>.env.example</code> is the one to commit.</li>
+    <li><strong><code>path.join(__dirname, 'data.json')</code></strong> so the file is found from whatever folder the server is started in.</li>
+    <li><strong>dotenv loaded on the first line</strong>, before <code>process.env.PORT</code> is read. <code>.env</code> is in <code>.gitignore</code>; <code>.env.example</code> is the file that is committed.</li>
   </ul>
   <footer>Yang Kaijing Charmine · 202699477 · Web Programming (K0126_002) · Week 14 · Introduction to Node.js</footer>
-  <script>
 
+  <script>
+    /* ------------------------------------------------------------------
+       NodeSim: a small simulated Node.js that runs in this page.
+       It runs the real project files shown in the editor with:
+         require('fs' | 'fs/promises' | 'path' | 'http' | 'os' | 'url' | 'dotenv'),
+         local modules ('./file' and .json), process, console and timers.
+       Files live on a virtual disk at /project. Nothing touches your real disk.
+       ------------------------------------------------------------------ */
+    function NodeSim(opts) {
+      const ROOT = '/project';
+      const sim = this;
+      const disk = new Map();               // absolute path -> text
+      const dirs = new Set([ROOT]);
+      Object.entries(opts.files).forEach(([name, text]) => disk.set(ROOT + '/' + name, text));
+      const log = opts.log;                 // log(kind, text): kind = out | err | sys
+      const onFs = opts.onFs || (() => {});
+      const servers = new Map();            // port -> server
+      const openRequests = new Set();       // requests still waiting for an answer
+      const timers = new Set();
+      const listeners = {};                 // process.on(...)
+      let pending = 0;                      // async work still running
+      let finished = false;
+      const started = Date.now();
+      const enc = new TextEncoder();
+
+      /* ---------- path (POSIX) ---------- */
+      function normalize(p) {
+        const abs = p.startsWith('/');
+        const parts = [];
+        p.split('/').forEach((seg) => {
+          if (!seg || seg === '.') return;
+          if (seg === '..') { if (parts.length && parts[parts.length - 1] !== '..') parts.pop(); else if (!abs) parts.push('..'); }
+          else parts.push(seg);
+        });
+        return (abs ? '/' : '') + parts.join('/') || (abs ? '/' : '.');
+      }
+      const path = {
+        sep: '/', delimiter: ':',
+        normalize,
+        isAbsolute: (p) => String(p).startsWith('/'),
+        join: (...a) => normalize(a.filter((x) => x !== '').join('/')),
+        resolve: (...a) => { let r = ROOT; a.forEach((x) => { x = String(x); r = x.startsWith('/') ? x : r + '/' + x; }); return normalize(r); },
+        dirname: (p) => { p = normalize(p); const i = p.lastIndexOf('/'); return i > 0 ? p.slice(0, i) : (i === 0 ? '/' : '.'); },
+        basename: (p, ext) => { const b = normalize(p).split('/').pop(); return ext && b.endsWith(ext) ? b.slice(0, -ext.length) : b; },
+        extname: (p) => { const b = normalize(p).split('/').pop(); const i = b.lastIndexOf('.'); return i > 0 ? b.slice(i) : ''; },
+        relative: (from, to) => {
+          const f = path.resolve(from).split('/').filter(Boolean), t = path.resolve(to).split('/').filter(Boolean);
+          let i = 0; while (i < f.length && i < t.length && f[i] === t[i]) i++;
+          return [...Array(f.length - i).fill('..'), ...t.slice(i)].join('/');
+        }
+      };
+      path.posix = path;
+
+      /* ---------- virtual disk ---------- */
+      const abs = (p) => path.resolve(String(p));
+      const isDir = (p) => dirs.has(p) || [...disk.keys()].some((k) => k.startsWith(p + '/'));
+      const fsError = (code, syscall, p) => {
+        const text = { ENOENT: 'no such file or directory', EISDIR: 'illegal operation on a directory', EEXIST: 'file already exists' }[code];
+        return Object.assign(new Error(`${code}: ${text}, ${syscall} '${p}'`), { code, syscall, path: p, errno: -2 });
+      };
+      const toText = (d) => (typeof d === 'string' ? d : String(d));
+      const fsSync = {
+        readFileSync(p, o) { p = abs(p); if (disk.has(p)) return disk.get(p); throw fsError(isDir(p) ? 'EISDIR' : 'ENOENT', 'open', p); },
+        writeFileSync(p, d) { p = abs(p); if (!isDir(path.dirname(p))) throw fsError('ENOENT', 'open', p); disk.set(p, toText(d)); onFs(); },
+        appendFileSync(p, d) { p = abs(p); if (!isDir(path.dirname(p))) throw fsError('ENOENT', 'open', p); disk.set(p, (disk.get(p) || '') + toText(d)); onFs(); },
+        existsSync(p) { p = abs(p); return disk.has(p) || isDir(p); },
+        readdirSync(p) {
+          p = abs(p); if (!isDir(p)) throw fsError('ENOENT', 'scandir', p);
+          const names = new Set();
+          [...disk.keys(), ...dirs].forEach((k) => { if (k.startsWith(p + '/')) names.add(k.slice(p.length + 1).split('/')[0]); });
+          return [...names].sort();
+        },
+        statSync(p) {
+          p = abs(p);
+          if (disk.has(p)) return { size: enc.encode(disk.get(p)).length, isFile: () => true, isDirectory: () => false, mtime: new Date() };
+          if (isDir(p)) return { size: 4096, isFile: () => false, isDirectory: () => true, mtime: new Date() };
+          throw fsError('ENOENT', 'stat', p);
+        },
+        mkdirSync(p, o) { p = abs(p); if (isDir(p)) { if (o && o.recursive) return; throw fsError('EEXIST', 'mkdir', p); } dirs.add(p); onFs(); },
+        unlinkSync(p) { p = abs(p); if (!disk.has(p)) throw fsError('ENOENT', 'unlink', p); disk.delete(p); onFs(); },
+        accessSync(p) { p = abs(p); if (!disk.has(p) && !isDir(p)) throw fsError('ENOENT', 'access', p); }
+      };
+      // Promise versions: the work finishes a moment later, like real async I/O
+      const later = (fn) => { pending++; return new Promise((ok, fail) => setTimeout(() => { pending--; if (finished) return; try { ok(fn()); } catch (e) { fail(e); } }, 4)); };
+      const fsp = {
+        readFile: (p, o) => later(() => fsSync.readFileSync(p, o)),
+        writeFile: (p, d) => later(() => fsSync.writeFileSync(p, d)),
+        appendFile: (p, d) => later(() => fsSync.appendFileSync(p, d)),
+        readdir: (p) => later(() => fsSync.readdirSync(p)),
+        stat: (p) => later(() => fsSync.statSync(p)),
+        mkdir: (p, o) => later(() => fsSync.mkdirSync(p, o)),
+        unlink: (p) => later(() => fsSync.unlinkSync(p)),
+        access: (p) => later(() => fsSync.accessSync(p))
+      };
+      // Callback versions: fs.readFile(path, 'utf8', (err, data) => ...)
+      const withCallback = (name) => (...args) => {
+        const cb = args.pop();
+        fsp[name](...args).then((v) => guard(() => cb(null, v)), (e) => guard(() => cb(e)));
+      };
+      const fs = { ...fsSync, promises: fsp };
+      ['readFile', 'writeFile', 'appendFile', 'readdir', 'stat', 'mkdir', 'unlink', 'access'].forEach((n) => { fs[n] = withCallback(n); });
+
+      /* ---------- console (formats values like Node) ---------- */
+      function inspect(v, depth = 0, top = true) {
+        if (typeof v === 'string') return top ? v : `'${v.replace(/'/g, "\\'")}'`;
+        if (v === null || v === undefined || typeof v === 'number' || typeof v === 'boolean') return String(v);
+        if (typeof v === 'function') return `[Function: ${v.name || '(anonymous)'}]`;
+        if (v instanceof Error) return v.stack && !top ? `[${v.name}: ${v.message}]` : `${v.name}: ${v.message}` + (v.code ? ` {\n  code: '${v.code}'\n}` : '');
+        if (v instanceof Date) return v.toISOString();
+        if (depth > 2) return Array.isArray(v) ? '[Array]' : '[Object]';
+        const ind = '  '.repeat(depth + 1), end = '  '.repeat(depth);
+        let items, open, close;
+        if (Array.isArray(v)) { items = v.map((x) => inspect(x, depth + 1, false)); open = '['; close = ']'; }
+        else {
+          items = Object.keys(v).map((k) => `${/^[A-Za-z_$][\w$]*$/.test(k) ? k : `'${k}'`}: ${inspect(v[k], depth + 1, false)}`);
+          open = '{'; close = '}';
+        }
+        if (!items.length) return open + close;
+        const one = `${open} ${items.join(', ')} ${close}`;
+        return one.length <= 72 && !one.includes('\n') ? one : `${open}\n${items.map((x) => ind + x).join(',\n')}\n${end}${close}`;
+      }
+      const fmt = (args) => args.map((a) => inspect(a)).join(' ');
+      const konsole = {
+        log: (...a) => log('out', fmt(a)), info: (...a) => log('out', fmt(a)),
+        error: (...a) => log('err', fmt(a)), warn: (...a) => log('err', fmt(a)),
+        table: (d) => log('out', inspect(d))
+      };
+
+      /* ---------- timers (stopped together when the program stops) ---------- */
+      function addTimer(fn, ms, repeat, args) {
+        pending += repeat ? 0 : 1;
+        const t = { id: null, repeat };
+        const run = () => { if (!repeat) { pending--; timers.delete(t); } guard(() => fn(...args)); };
+        t.id = repeat ? setInterval(run, ms) : setTimeout(run, ms);
+        timers.add(t);
+        return t;
+      }
+      function clearTimer(t) {
+        if (!t || !timers.has(t)) return;
+        timers.delete(t);
+        if (t.repeat) clearInterval(t.id); else { clearTimeout(t.id); pending--; }
+      }
+      const timerApi = {
+        setTimeout: (fn, ms = 0, ...a) => addTimer(fn, ms, false, a),
+        setInterval: (fn, ms = 0, ...a) => addTimer(fn, ms, true, a),
+        setImmediate: (fn, ...a) => addTimer(fn, 0, false, a),
+        clearTimeout: clearTimer, clearInterval: clearTimer, clearImmediate: clearTimer
+      };
+
+      /* ---------- process ---------- */
+      class Exit { constructor(code) { this.code = code; } }
+      const proc = {
+        argv: ['/usr/local/bin/node', ROOT + '/' + opts.main, ...(opts.args || [])],
+        env: { NODE_ENV: 'development' },
+        cwd: () => ROOT,
+        version: 'v22.12.0', versions: { node: '22.12.0' },
+        platform: 'linux', pid: 4242, exitCode: undefined,
+        uptime: () => (Date.now() - started) / 1000,
+        exit: (code) => { throw new Exit(code === undefined ? (proc.exitCode || 0) : code); },
+        nextTick: (fn, ...a) => queueMicrotask(() => guard(() => fn(...a))),
+        on: (ev, fn) => { (listeners[ev] = listeners[ev] || []).push(fn); return proc; },
+        stdout: { write: (s) => { log('out', String(s).replace(/\n$/, '')); return true; } },
+        memoryUsage: () => ({ rss: 30000000, heapUsed: 5000000 })
+      };
+
+      /* ---------- crashes and exit ---------- */
+      function crash(err, kind) {
+        if (finished) return;
+        if (err instanceof Exit) return exit(err.code);
+        const handlers = listeners[kind === 'rejection' ? 'unhandledRejection' : 'uncaughtException'];
+        if (handlers && handlers.length) { handlers.forEach((h) => guard(() => h(err))); return; }
+        const where = opts.main;
+        log('err', `${where}: ${kind === 'rejection' ? 'unhandled promise rejection' : 'uncaught exception'}`);
+        log('err', err && err.stack ? `${err.name}: ${err.message}` + (err.code ? ` (code: '${err.code}')` : '') : String(err));
+        exit(1, true);
+      }
+      function guard(fn) {
+        if (finished) return;
+        try {
+          const r = fn();
+          if (r && typeof r.then === 'function') r.then(null, (e) => crash(e, 'rejection'));
+        } catch (e) { crash(e, 'exception'); }
+      }
+      function exit(code, crashed) {
+        if (finished) return;
+        finished = true;
+        timers.forEach((t) => (t.repeat ? clearInterval(t.id) : clearTimeout(t.id)));
+        timers.clear();
+        servers.clear();
+        window.removeEventListener('unhandledrejection', onRejection);
+        clearInterval(watcher);
+        openRequests.forEach((hangUp) => hangUp());
+        log('sys', crashed ? `[server crashed: process exited with code ${code}]` : `[process exited with code ${code}]`);
+        if (opts.onExit) opts.onExit(code, !!crashed);
+      }
+      this.stop = () => { if (!finished) { finished = true; openRequests.forEach((hangUp) => hangUp('the server was stopped before it answered.')); servers.clear(); timers.forEach((t) => (t.repeat ? clearInterval(t.id) : clearTimeout(t.id))); window.removeEventListener('unhandledrejection', onRejection); clearInterval(watcher); } };
+      // Promises the program forgot to catch
+      const onRejection = (e) => { if (!finished) { e.preventDefault(); crash(e.reason, 'rejection'); } };
+
+      /* ---------- http ---------- */
+      const STATUS = { 200: 'OK', 201: 'Created', 204: 'No Content', 301: 'Moved Permanently', 302: 'Found', 400: 'Bad Request', 404: 'Not Found', 405: 'Method Not Allowed', 413: 'Payload Too Large', 500: 'Internal Server Error' };
+      const headersSentError = () => Object.assign(new Error('Cannot write headers after they are sent to the client'), { code: 'ERR_HTTP_HEADERS_SENT' });
+      const http = {
+        STATUS_CODES: STATUS,
+        createServer(handler) {
+          const server = {
+            handler, port: null, listening: false,
+            listen(...a) {
+              const cb = typeof a[a.length - 1] === 'function' ? a.pop() : null;
+              const port = Number(a[0]) || 0;
+              if (servers.has(port)) throw Object.assign(new Error(`listen EADDRINUSE: address already in use :::${port}`), { code: 'EADDRINUSE' });
+              server.port = port; server.listening = true; servers.set(port, server);
+              if (opts.onListen) opts.onListen(port);
+              if (cb) setTimeout(() => guard(cb), 0);
+              return server;
+            },
+            close(cb) { servers.delete(server.port); server.listening = false; if (cb) setTimeout(() => guard(cb), 0); return server; },
+            on() { return server; },
+            address() { return { port: server.port, address: '::', family: 'IPv6' }; }
+          };
+          return server;
+        }
+      };
+      // Send one request to a listening server; resolves with the raw response
+      this.request = ({ method = 'GET', url = '/', headers = {}, body = '' }, port) => new Promise((resolve) => {
+        if (port === undefined) port = [...servers.keys()][0];
+        const server = servers.get(port);
+        if (finished || !server) return resolve({ error: 'connect ECONNREFUSED: no server is listening. Press ▶ Run first.' });
+        const handlers = {};
+        const req = {
+          method, url, httpVersion: '1.1',
+          headers: { host: `localhost:${port}`, 'user-agent': 'curl/8.5.0', accept: '*/*', ...Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v])) },
+          on(ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn); return req; }
+        };
+        if (body) req.headers['content-length'] = String(enc.encode(body).length);
+        let done = false, chunks = [];
+        const hangUp = (why) => { if (!done) { done = true; resolve({ error: 'socket hang up: ' + (why || 'the server crashed before it answered (see the console).') }); } };
+        openRequests.add(hangUp);
+        const res = {
+          statusCode: 200, statusMessage: '', headersSent: false, writableEnded: false, _headers: {},
+          setHeader(n, v) { if (res.headersSent) throw headersSentError(); res._headers[n.toLowerCase()] = [n, v]; return res; },
+          getHeader(n) { const h = res._headers[n.toLowerCase()]; return h && h[1]; },
+          removeHeader(n) { delete res._headers[n.toLowerCase()]; },
+          writeHead(status, msg, hdrs) {
+            if (res.headersSent) throw headersSentError();
+            if (typeof msg === 'object') { hdrs = msg; msg = ''; }
+            res.statusCode = status; res.statusMessage = msg || '';
+            Object.entries(hdrs || {}).forEach(([n, v]) => { res._headers[n.toLowerCase()] = [n, v]; });
+            res.headersSent = true;
+            return res;
+          },
+          write(c) { res.headersSent = true; chunks.push(String(c)); return true; },
+          end(c, cb) {
+            if (typeof c === 'function') { cb = c; c = undefined; }
+            if (done) return res;
+            if (c !== undefined && c !== null) chunks.push(String(c));
+            res.headersSent = true; res.writableEnded = true; done = true;
+            openRequests.delete(hangUp);
+            const text = chunks.join('');
+            const hs = Object.values(res._headers);
+            if (!res._headers['content-length']) hs.push(['Content-Length', enc.encode(text).length]);
+            resolve({ status: res.statusCode, statusText: res.statusMessage || STATUS[res.statusCode] || '', headers: hs, body: text });
+            if (cb) setTimeout(cb, 0);
+            return res;
+          },
+          on() { return res; }
+        };
+        guard(() => server.handler(req, res));
+        setTimeout(() => {                                  // the body arrives after the handler starts
+          if (finished) return;
+          if (body) (handlers.data || []).forEach((fn) => guard(() => fn(body)));
+          (handlers.end || []).forEach((fn) => guard(() => fn()));
+        }, 1);
+        setTimeout(() => {
+          if (done) return;
+          done = true; openRequests.delete(hangUp);
+          resolve({ error: 'No response after 4 s: the handler never called res.end().' });
+        }, 4000);
+      });
+      this.listening = () => !finished && servers.size > 0;
+      this.ports = () => [...servers.keys()];
+
+      /* ---------- dotenv ---------- */
+      const dotenv = {
+        config(o = {}) {
+          const file = abs(o.path || ROOT + '/.env');
+          if (!disk.has(file)) return { error: fsError('ENOENT', 'open', file) };
+          const parsed = {};
+          disk.get(file).split(/\r?\n/).forEach((line) => {
+            const m = /^\s*([\w.-]+)\s*=\s*(.*?)\s*$/.exec(line);
+            if (!m || line.trim().startsWith('#')) return;
+            let v = m[2].replace(/\s+#.*$/, '');
+            if (/^(['"]).*\1$/.test(v)) v = v.slice(1, -1);
+            parsed[m[1]] = v;
+            if (proc.env[m[1]] === undefined) proc.env[m[1]] = v;
+          });
+          return { parsed };
+        }
+      };
+
+      /* ---------- require ---------- */
+      const builtins = {
+        fs, 'fs/promises': fsp, path, http, dotenv, url: { URL, URLSearchParams },
+        os: { tmpdir: () => '/tmp', platform: () => 'linux', EOL: '\n', homedir: () => '/home/student' }
+      };
+      dirs.add('/tmp');
+      const cache = {};
+      function makeRequire(fromDir) {
+        return function require(id) {
+          const bare = String(id).replace(/^node:/, '');
+          if (builtins[bare]) return builtins[bare];
+          if (!/^\.{0,2}\//.test(id)) throw Object.assign(new Error(`Cannot find module '${id}'. This page only includes fs, path, http, os, url and dotenv.`), { code: 'MODULE_NOT_FOUND' });
+          const base = path.resolve(fromDir, id);
+          const file = [base, base + '.js', base + '.json', base + '/index.js'].find((f) => disk.has(f));
+          if (!file) throw Object.assign(new Error(`Cannot find module '${id}'`), { code: 'MODULE_NOT_FOUND' });
+          return load(file);
+        };
+      }
+      function load(file) {
+        if (cache[file]) return cache[file].exports;
+        const module = { exports: {}, filename: file };
+        cache[file] = module;
+        if (file.endsWith('.json')) { module.exports = JSON.parse(disk.get(file)); return module.exports; }
+        const wrapper = new Function('exports', 'require', 'module', '__filename', '__dirname', 'process', 'console',
+          'setTimeout', 'setInterval', 'setImmediate', 'clearTimeout', 'clearInterval', 'clearImmediate',
+          disk.get(file) + '\n//# sourceURL=nodesim://' + file);
+        wrapper(module.exports, makeRequire(path.dirname(file)), module, file, path.dirname(file), proc, konsole,
+          timerApi.setTimeout, timerApi.setInterval, timerApi.setImmediate, timerApi.clearTimeout, timerApi.clearInterval, timerApi.clearImmediate);
+        return module.exports;
+      }
+
+      /* ---------- run ---------- */
+      this.files = () => [...disk.entries()].filter(([p]) => p.startsWith(ROOT + '/')).map(([p, t]) => ({ name: p.slice(ROOT.length + 1), size: enc.encode(t).length, text: t }));
+      this.readFile = (name) => disk.get(ROOT + '/' + name);
+      let watcher = null;
+      this.run = () => {
+        window.addEventListener('unhandledrejection', onRejection);
+        try { load(ROOT + '/' + opts.main); } catch (e) { crash(e, 'exception'); return; }
+        // Exit when nothing is left to do (no server, no timers, no file work)
+        watcher = setInterval(() => {
+          if (finished) return clearInterval(watcher);
+          if (!servers.size && !pending && ![...timers].some((t) => t.repeat)) exit(proc.exitCode || 0);
+        }, 60);
+      };
+    }
+    /* ------------------------------------------------------------------
+       NodeIDE: the editor around NodeSim.
+       File tabs you can edit, ▶ Run / ■ Stop / ↺ Reset, a console,
+       the virtual disk, and (for servers) a panel that sends requests.
+       ------------------------------------------------------------------ */
+    function NodeIDE(host, cfg) {
+      const h = (tag, attrs = {}, ...kids) => {
+        const el = document.createElement(tag);
+        Object.entries(attrs).forEach(([k, v]) => { if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v === true ? '' : v); });
+        kids.flat().forEach((c) => c !== null && c !== undefined && el.append(c));
+        return el;
+      };
+      const original = { ...cfg.files };
+      let files = { ...cfg.files };
+      let current = cfg.open || cfg.main;
+      let sim = null;
+
+      // ---- top bar
+      const status = h('span', { class: 'ide-status' }, 'stopped');
+      const args = cfg.args !== undefined ? h('input', { class: 'ide-args', value: cfg.args, 'aria-label': 'command-line arguments', placeholder: 'arguments (optional)' }) : null;
+      const runBtn = h('button', { type: 'button', class: 'ide-run', onclick: () => run() }, '▶ Run');
+      const bar = h('div', { class: 'ide-bar' },
+        runBtn,
+        h('button', { type: 'button', class: 'ide-btn', onclick: () => { stop(); line('sys', '[stopped]'); } }, '■ Stop'),
+        h('button', { type: 'button', class: 'ide-btn', onclick: () => reset() }, '↺ Reset files'),
+        h('code', { class: 'ide-cmd' }, `$ node ${cfg.main}`), args,
+        status);
+
+      // ---- editor
+      const tabs = h('div', { class: 'ide-tabs', role: 'tablist', 'aria-label': 'Project files' });
+      const editor = h('textarea', { class: 'ide-editor', spellcheck: 'false', wrap: 'off', 'aria-label': 'File editor' });
+      editor.addEventListener('input', () => { files[current] = editor.value; });
+      editor.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') { e.preventDefault(); const s = editor.selectionStart; editor.setRangeText('  ', s, editor.selectionEnd, 'end'); files[current] = editor.value; }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); }
+      });
+      function showFile(name) {
+        files[current] = editor.value;
+        current = name;
+        editor.value = files[name];
+        renderTabs();
+      }
+      function renderTabs() {
+        tabs.innerHTML = '';
+        Object.keys(files).forEach((name) => tabs.append(h('button', { type: 'button', role: 'tab', class: 'ide-tab' + (name === current ? ' on' : ''), 'aria-selected': String(name === current), onclick: () => showFile(name) }, name)));
+      }
+
+      // ---- right side: console and virtual disk
+      const consoleEl = h('div', { class: 'ide-console', role: 'log', 'aria-live': 'polite' });
+      const fileList = h('div', { class: 'ide-files' });
+      const fileView = h('pre', { class: 'ide-fileview' });
+      const consolePane = h('div', { class: 'ide-pane' }, consoleEl);
+      const filesPane = h('div', { class: 'ide-pane', hidden: true }, fileList, fileView);
+      const consoleTab = h('button', { type: 'button', class: 'ide-tab on', onclick: () => showPane(true) }, 'Console');
+      const filesTab = h('button', { type: 'button', class: 'ide-tab', onclick: () => showPane(false) }, 'Files (virtual disk)');
+      function showPane(isConsole) {
+        consolePane.hidden = !isConsole; filesPane.hidden = isConsole;
+        consoleTab.classList.toggle('on', isConsole); filesTab.classList.toggle('on', !isConsole);
+        if (!isConsole) refreshFiles();
+      }
+      function refreshFiles(open) {
+        const list = sim ? sim.files() : Object.entries(files).map(([name, text]) => ({ name, text, size: new TextEncoder().encode(text).length }));
+        fileList.innerHTML = '';
+        list.forEach((f) => fileList.append(h('button', { type: 'button', class: 'ide-file', onclick: () => { fileView.textContent = f.text; } },
+          h('span', {}, '📄 ' + f.name), h('span', { class: 'ide-size' }, f.size + ' bytes'))));
+        if (open) { const f = list.find((x) => x.name === open); if (f) fileView.textContent = f.text; }
+      }
+      function line(kind, text) {
+        consoleEl.append(h('div', { class: 'ide-line ' + kind }, text));
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+      }
+
+      // ---- request panel (servers only)
+      let reqPanel = null, respEl = null, sendBtn = null;
+      if (cfg.requests) {
+        const method = h('select', { class: 'ide-method', 'aria-label': 'HTTP method' }, ...['GET', 'POST', 'PUT', 'DELETE'].map((m) => h('option', { value: m }, m)));
+        const url = h('input', { class: 'ide-url', value: '/', 'aria-label': 'Request path' });
+        respEl = h('pre', { class: 'ide-response', 'aria-live': 'polite' }, 'Press ▶ Run, then send a request.');
+        sendBtn = h('button', { type: 'button', class: 'ide-run', onclick: () => send(method.value, url.value) }, 'Send');
+        url.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(method.value, url.value); });
+        reqPanel = h('div', { class: 'ide-req' },
+          h('div', { class: 'ide-req-row' }, h('strong', {}, 'Send a request: '),
+            ...cfg.requests.map((r) => h('button', { type: 'button', class: 'ide-btn', onclick: () => { method.value = r.method; url.value = r.url; send(r.method, r.url); } }, r.label))),
+          h('div', { class: 'ide-req-row' }, method, h('span', { class: 'ide-host' }, 'http://localhost'), url, sendBtn),
+          respEl);
+      }
+      async function send(method, url) {
+        if (!url.startsWith('/')) url = '/' + url;
+        respEl.className = 'ide-response';
+        respEl.textContent = `${method} ${url} …`;
+        if (!sim || !sim.listening()) {
+          respEl.classList.add('bad');
+          respEl.textContent = `curl: (7) Failed to connect: no server is listening.\nPress ▶ Run first (or the server stopped: see the console).`;
+          return;
+        }
+        const port = sim.ports()[0];
+        const r = await sim.request({ method, url }, port);
+        if (r.error) { respEl.classList.add('bad'); respEl.textContent = `${method} http://localhost:${port}${url}\n\n${r.error}`; return; }
+        respEl.classList.add(r.status < 400 ? 'good' : 'bad');
+        respEl.textContent = `$ curl -i -X ${method} http://localhost:${port}${url}\nHTTP/1.1 ${r.status} ${r.statusText}\n` +
+          r.headers.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\n${r.body}`;
+        if (cfg.onResponse) cfg.onResponse(r, method, url);
+      }
+
+      // ---- run / stop / reset
+      function stop() {
+        if (sim) sim.stop();
+        sim = null;
+        setStatus('stopped', '');
+      }
+      function setStatus(text, kind) { status.textContent = text; status.className = 'ide-status ' + kind; }
+      function run() {
+        files[current] = editor.value;
+        stop();
+        consoleEl.innerHTML = '';
+        line('sys', `$ node ${cfg.main}${args && args.value.trim() ? ' ' + args.value.trim() : ''}`);
+        setStatus('running', 'ok');
+        const thisSim = new NodeSim({
+          files, main: cfg.main,
+          args: args && args.value.trim() ? args.value.trim().split(/\s+/) : [],
+          log: line,
+          onFs: () => { if (!filesPane.hidden) refreshFiles(); },
+          onListen: (port) => setStatus(`listening on :${port}`, 'ok'),
+          onExit: (code, crashed) => {
+            if (sim !== thisSim) return;
+            setStatus(crashed ? 'crashed' : `exited (code ${code})`, crashed || code ? 'bad' : '');
+            refreshFiles();
+            if (cfg.onExit) cfg.onExit(thisSim, code);
+          }
+        });
+        sim = thisSim;
+        thisSim.run();
+        return thisSim;
+      }
+      function reset() {
+        stop();
+        files = { ...original };
+        current = cfg.open || cfg.main;
+        editor.value = files[current];
+        renderTabs();
+        consoleEl.innerHTML = '';
+        refreshFiles();
+        fileView.textContent = '';
+        if (respEl) { respEl.className = 'ide-response'; respEl.textContent = 'Press ▶ Run, then send a request.'; }
+        if (cfg.onReset) cfg.onReset();
+      }
+
+      host.append(h('div', { class: 'ide' }, bar,
+        h('div', { class: 'ide-main' },
+          h('div', { class: 'ide-left' }, tabs, editor),
+          h('div', { class: 'ide-right' }, h('div', { class: 'ide-tabs' }, consoleTab, filesTab), consolePane, filesPane)),
+        reqPanel));
+      editor.value = files[current];
+      renderTabs();
+      refreshFiles();
+
+      return {
+        run, stop, send,
+        setFile(name, text) { files[name] = text; if (name === current) editor.value = text; renderTabs(); },
+        getFile(name) { return name === current ? editor.value : files[name]; },
+        showFiles: (name) => { showPane(false); refreshFiles(name); }
+      };
+    }
+    // The real project files (copied from lab_01_simple_nodejs_server/ when this page was built)
+    const LAB_FILES = {
+  "server.js": "// server.js: Week 14 lab (Yang Kaijing Charmine, 202699477)\n// Setup: npm install, copy .env.example to .env, then: npm start\nrequire('dotenv').config({ quiet: true }); // 6. read PORT from .env (load it first)\n\nconst http = require('http');\nconst fsp = require('fs/promises');\nconst path = require('path');\n\nconst PORT = Number(process.env.PORT) || 3000;\nconst DATA_FILE = path.join(__dirname, 'data.json');\n\n// Small helpers so every branch sets its status exactly once\nfunction sendText(res, status, text) {\n  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });\n  res.end(text);\n}\nfunction sendJson(res, status, body) {\n  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });\n  res.end(JSON.stringify(body, null, 2));\n}\n\nconst server = http.createServer(async (req, res) => {\n  // Ignore any ?query string when matching routes\n  const { pathname } = new URL(req.url, `http://${req.headers.host || 'localhost'}`);\n  console.log(new Date().toISOString(), req.method, req.url);\n\n  try {\n    if (req.method === 'GET' && pathname === '/') {\n      sendText(res, 200, 'Welcome');\n    } else if (req.method === 'GET' && pathname === '/time') {\n      sendJson(res, 200, { time: new Date().toISOString() });\n    } else if (req.method === 'GET' && pathname === '/data') {\n      // Bonus: read a JSON file with fs and return it\n      const data = JSON.parse(await fsp.readFile(DATA_FILE, 'utf8'));\n      sendJson(res, 200, data);\n    } else {\n      sendText(res, 404, 'Not Found');\n    }\n  } catch (err) {\n    // A failed read must not crash the whole server\n    console.error('Error:', err.message);\n    if (!res.headersSent) sendJson(res, 500, { error: 'Internal Server Error' });\n  }\n});\n\nserver.listen(PORT, () => {\n  console.log(`Server running at http://localhost:${PORT}`);\n  console.log('Try: /  /time  /data  /anything-else');\n});\n",
+  ".env": "PORT=3000\n",
+  "data.json": "{\n  \"course\": \"Web Programming (K0126_002)\",\n  \"week\": 14,\n  \"student\": { \"name\": \"Yang Kaijing Charmine\", \"id\": \"202699477\" },\n  \"topics\": [\"Node.js runtime\", \"CommonJS and ES Modules\", \"Event loop\", \"fs, path, http\", \"npm and package.json\", \"dotenv\"]\n}\n",
+  "package.json": "{\n  \"name\": \"node-lab\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Week 14 lab: a simple HTTP server with the built-in http module\",\n  \"main\": \"server.js\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"node --watch server.js\"\n  },\n  \"author\": \"Yang Kaijing Charmine (202699477)\",\n  \"dependencies\": {\n    \"dotenv\": \"^16.4.5\"\n  }\n}\n",
+  ".env.example": "# Copy to .env (never commit .env)\nPORT=3000\n",
+  ".gitignore": "node_modules/\n.env\n"
+};
+
+    const lab = NodeIDE(document.getElementById('lab'), {
+      files: LAB_FILES,
+      main: 'server.js',
+      requests: [
+        { label: 'GET /', method: 'GET', url: '/' },
+        { label: 'GET /time', method: 'GET', url: '/time' },
+        { label: 'GET /data (bonus)', method: 'GET', url: '/data' },
+        { label: 'GET /other', method: 'GET', url: '/other' },
+        { label: 'GET /time?format=iso', method: 'GET', url: '/time?format=iso' }
+      ]
+    });
+
+    // Automatic route checks: run the server and test each route
+    const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const waitFor = (test, ms = 1500) => new Promise((resolve) => {
+      const t0 = Date.now();
+      (function poll() { if (test() || Date.now() - t0 > ms) resolve(test()); else setTimeout(poll, 20); })();
+    });
+    document.getElementById('check').addEventListener('click', async () => {
+      const sim = lab.run();
+      const rows = document.querySelectorAll('#checks tr');
+      if (!(await waitFor(() => sim.listening()))) {
+        rows.forEach((row) => { row.cells[2].textContent = 'the server did not start (see the console)'; row.cells[3].innerHTML = '<span class="fail">✘</span>'; });
+        return;
+      }
+      let dataJson = null;
+      try { dataJson = JSON.parse(lab.getFile('data.json')); } catch { /* broken on purpose? then /data should be 500 */ }
+      const tests = [
+        { url: '/', ok: (r) => r.status === 200 && r.body === 'Welcome' },
+        { url: '/time', ok: (r) => { try { const t = JSON.parse(r.body).time; return r.status === 200 && !isNaN(Date.parse(t)) && Math.abs(Date.parse(t) - Date.now()) < 60000; } catch { return false; } } },
+        { url: '/data', ok: (r) => { try { return r.status === 200 && JSON.stringify(JSON.parse(r.body)) === JSON.stringify(dataJson); } catch { return false; } } },
+        { url: '/other', ok: (r) => r.status === 404 && r.body === 'Not Found' }
+      ];
+      for (let i = 0; i < tests.length; i++) {
+        const r = await sim.request({ method: 'GET', url: tests[i].url }, sim.ports()[0]);
+        const got = r.error ? r.error : `${r.status} ${r.statusText} · ${r.body.length > 80 ? r.body.slice(0, 80).replace(/\s+/g, ' ') + '…' : r.body.replace(/\s+/g, ' ')}`;
+        rows[i].cells[2].innerHTML = `<code>${escapeHtml(got)}</code>`;
+        rows[i].cells[3].innerHTML = !r.error && tests[i].ok(r) ? '<span class="pass">✔ pass</span>' : '<span class="fail">✘ fail</span>';
+      }
+    });
   </script>
 </body>
 </html>
